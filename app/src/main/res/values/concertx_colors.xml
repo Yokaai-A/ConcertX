@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cx_ink">#1E1240</color>            <!-- screen background: deep indigo -->
+    <color name="cx_ink_soft">#CFC6F2</color>       <!-- secondary text on the indigo background -->
+    <color name="cx_paper">#FAF7FF</color>          <!-- the ticket -->
+    <color name="cx_amber">#FFB300</color>          <!-- marquee amber: primary button -->
+    <color name="cx_violet">#5B3FD1</color>         <!-- links, focus, cursor -->
+    <color name="cx_text_secondary">#6B6490</color>
+    <color name="cx_stroke_selector">#D6CFEA</color>
+</resources>
