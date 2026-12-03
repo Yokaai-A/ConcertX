@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">ConcertX</string>
+    <string name="home_saved_label">Saved</string>
 </resources>

@@ -5,6 +5,8 @@ import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
@@ -28,6 +30,7 @@ class SearchActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_search)
+        androidx.core.view.WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightNavigationBars = false
 
         findViewById<ImageView>(R.id.ivBack).setOnClickListener { finish() }
 
@@ -59,6 +62,17 @@ class SearchActivity : AppCompatActivity() {
                 filterConcerts(s?.toString().orEmpty())
             }
         })
+        etSearch.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                val query = etSearch.text.toString().trim()
+                if (query.isNotEmpty()) SessionManager.addRecentSearch(this, query)
+                refreshRecentChips()
+                etSearch.clearFocus()
+                (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager)
+                    .hideSoftInputFromWindow(etSearch.windowToken, 0)
+                true
+            } else false
+        }
 
         val chipGroup = findViewById<ChipGroup>(R.id.chipGroupSuggestions)
         for (i in 0 until chipGroup.childCount) {
@@ -82,7 +96,14 @@ class SearchActivity : AppCompatActivity() {
         }
 
         refreshRecentChips()
-        filterConcerts("")
+        filterConcerts(etSearch.text.toString())
+        if (savedInstanceState == null && intent.getBooleanExtra("FOCUS_SEARCH", false)) {
+            etSearch.requestFocus()
+            etSearch.post {
+                (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager)
+                    .showSoftInput(etSearch, InputMethodManager.SHOW_IMPLICIT)
+            }
+        }
     }
 
     override fun onResume() {
@@ -98,10 +119,12 @@ class SearchActivity : AppCompatActivity() {
             layoutRecentSearches.visibility = View.GONE
             return
         }
-        layoutRecentSearches.visibility = View.VISIBLE
+        layoutRecentSearches.visibility = if (etSearch.text.isNullOrBlank()) View.VISIBLE else View.GONE
         for (term in recent) {
             val chip = Chip(this).apply {
                 text = term
+                maxWidth = (200 * resources.displayMetrics.density).toInt()
+                ellipsize = android.text.TextUtils.TruncateAt.END
                 isClickable = true
                 setOnClickListener {
                     etSearch.setText(term)
@@ -114,6 +137,9 @@ class SearchActivity : AppCompatActivity() {
 
     private fun filterConcerts(query: String) {
         val trimmed = query.trim()
+        // Keep the results reachable with the keyboard open, even after five long searches.
+        layoutRecentSearches.visibility = if (trimmed.isEmpty() && chipGroupRecent.childCount > 0) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.layoutSuggestions).visibility = if (trimmed.isEmpty()) View.VISIBLE else View.GONE
         val results = ConcertRepository.searchConcerts(trimmed)
         adapter.updateData(results)
 

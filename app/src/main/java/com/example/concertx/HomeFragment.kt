@@ -41,11 +41,17 @@ class HomeFragment : Fragment() {
 
         val username = SessionManager.username(requireContext())
         view.findViewById<TextView>(R.id.tvGreeting).text =
-            if (username.isNotEmpty()) "Hey $username, pick your next show"
-            else "Front row to every show in Indonesia."
+            if (username.isNotEmpty()) "Find your next show, $username."
+            else "Your next unforgettable night."
+
+        selectedCity = savedInstanceState?.getString("city") ?: "All"
+        savedOnly = savedInstanceState?.getBoolean("savedOnly") ?: false
+        sortMode = ConcertRepository.SortMode.entries.getOrElse(savedInstanceState?.getInt("sort") ?: 0) {
+            ConcertRepository.SortMode.DEFAULT
+        }
 
         val openSearch = View.OnClickListener {
-            startActivity(Intent(requireContext(), SearchActivity::class.java))
+            startActivity(Intent(requireContext(), SearchActivity::class.java).putExtra("FOCUS_SEARCH", true))
         }
         view.findViewById<ImageView>(R.id.ivSearch).setOnClickListener(openSearch)
         view.findViewById<View>(R.id.layoutSearchBar).setOnClickListener(openSearch)
@@ -54,17 +60,36 @@ class HomeFragment : Fragment() {
         val rvFeatured = view.findViewById<RecyclerView>(R.id.rvFeatured)
         rvFeatured.layoutManager =
             LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
-        PagerSnapHelper().attachToRecyclerView(rvFeatured)
+        val snapHelper = PagerSnapHelper()
+        snapHelper.attachToRecyclerView(rvFeatured)
         featuredAdapter = FeaturedConcertAdapter(ConcertRepository.getFeaturedConcerts()) { concert ->
             openDetail(concert.concertId)
         }
         rvFeatured.adapter = featuredAdapter
+        val positionLabel = view.findViewById<TextView>(R.id.tvFeaturedPosition)
+        positionLabel.text = "1 / ${featuredAdapter.itemCount}"
+        rvFeatured.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                if (newState != RecyclerView.SCROLL_STATE_IDLE) return
+                val manager = recyclerView.layoutManager ?: return
+                val snapped = snapHelper.findSnapView(manager) ?: return
+                positionLabel.text = "${manager.getPosition(snapped) + 1} / ${featuredAdapter.itemCount}"
+            }
+        })
 
         tvShowCount = view.findViewById(R.id.tvShowCount)
         tvSortLabel = view.findViewById(R.id.tvSortLabel)
         rvConcerts = view.findViewById(R.id.rvConcerts)
         layoutEmptyHome = view.findViewById(R.id.layoutEmptyHome)
         chipGroupCity = view.findViewById(R.id.chipGroupCity)
+        tvSortLabel.text = sortMode.label
+        chipGroupCity.check(when {
+            savedOnly -> R.id.chipSaved
+            selectedCity == "Jakarta" -> R.id.chipJakarta
+            selectedCity == "Jogjakarta" -> R.id.chipJogja
+            selectedCity == "Surabaya" -> R.id.chipSurabaya
+            else -> R.id.chipAll
+        })
 
         rvConcerts.layoutManager = LinearLayoutManager(requireContext())
         adapter = ConcertAdapter(
@@ -101,6 +126,23 @@ class HomeFragment : Fragment() {
         view.findViewById<Button>(R.id.btnBrowseAll).setOnClickListener {
             chipGroupCity.check(R.id.chipAll)
         }
+        val homeScroll = view.findViewById<androidx.core.widget.NestedScrollView>(R.id.homeScroll)
+        fun revealCatalogue() {
+            homeScroll.post {
+                val rect = android.graphics.Rect()
+                chipGroupCity.getDrawingRect(rect)
+                homeScroll.offsetDescendantRectToMyCoords(chipGroupCity, rect)
+                homeScroll.smoothScrollTo(0, rect.top - homeScroll.paddingTop)
+            }
+        }
+        view.findViewById<View>(R.id.btnExploreShows).setOnClickListener {
+            chipGroupCity.check(R.id.chipAll)
+            revealCatalogue()
+        }
+        view.findViewById<View>(R.id.btnSavedShows).setOnClickListener {
+            chipGroupCity.check(R.id.chipSaved)
+            revealCatalogue()
+        }
 
         refreshList()
     }
@@ -109,6 +151,13 @@ class HomeFragment : Fragment() {
         super.onResume()
         featuredAdapter.updateData(ConcertRepository.getFeaturedConcerts())
         refreshList()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString("city", selectedCity)
+        outState.putBoolean("savedOnly", savedOnly)
+        outState.putInt("sort", sortMode.ordinal)
     }
 
     private fun showSortDialog() {
@@ -137,6 +186,10 @@ class HomeFragment : Fragment() {
         val isEmpty = list.isEmpty()
         rvConcerts.visibility = if (isEmpty) View.GONE else View.VISIBLE
         layoutEmptyHome.visibility = if (isEmpty) View.VISIBLE else View.GONE
+        view?.findViewById<TextView>(R.id.tvEmptyHomeTitle)?.text =
+            if (savedOnly) "Your wishlist starts here" else "No concerts in $selectedCity"
+        view?.findViewById<TextView>(R.id.tvEmptyHomeMessage)?.text =
+            if (savedOnly) "Save a concert with the heart and find it here." else "Try another city or explore all concerts."
     }
 
     private fun openDetail(concertId: Int) {

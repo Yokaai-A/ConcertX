@@ -1,580 +1,359 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/cx_ink"
+    android:orientation="vertical"
     android:fitsSystemWindows="true"
-    android:orientation="vertical">
-
-    <!-- Top App Bar with Share & Favorite -->
+    android:background="@color/cx_ink">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="8dp"
-        android:paddingTop="10dp"
-        android:paddingEnd="10dp"
-        android:paddingBottom="10dp">
-
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp"
+        android:gravity="center_vertical">
         <ImageView
-            android:id="@+id/ivBack"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:clickable="true"
-            android:contentDescription="Back"
-            android:focusable="true"
-            android:padding="12dp"
             android:src="@drawable/ic_back"
-            app:tint="@android:color/white" />
-
+            android:padding="13dp"
+            android:contentDescription="Back"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            app:tint="@color/cx_paper"
+            android:id="@+id/ivBack" />
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
+            android:text="The concert"
+            android:textSize="18sp"
+            android:textColor="@color/cx_paper"
             android:layout_weight="1"
             android:fontFamily="sans-serif-medium"
-            android:text="Concert Details"
-            android:textColor="@android:color/white"
-            android:textSize="19sp"
-            android:textStyle="bold" />
-
+            android:id="@+id/tvDetailHeading" />
         <ImageView
-            android:id="@+id/ivFavorite"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:clickable="true"
-            android:contentDescription="Save concert"
-            android:focusable="true"
-            android:padding="12dp"
             android:src="@drawable/ic_heart_outline"
-            app:tint="@android:color/white" />
-
+            android:padding="13dp"
+            android:contentDescription="Save concert"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            app:tint="@color/cx_paper"
+            android:id="@+id/ivFavorite" />
         <ImageView
-            android:id="@+id/ivShare"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:clickable="true"
-            android:contentDescription="Share concert"
-            android:focusable="true"
-            android:padding="12dp"
             android:src="@drawable/ic_share"
-            app:tint="@android:color/white" />
+            android:padding="13dp"
+            android:contentDescription="Share concert"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            app:tint="@color/cx_paper"
+            android:id="@+id/ivShare" />
     </LinearLayout>
-
-    <ScrollView
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:fillViewport="true">
-
+        android:fillViewport="true"
+        android:layout_weight="1">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingStart="16dp"
-            android:paddingTop="4dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="24dp">
-
-            <!-- Ticket Card -->
+            android:orientation="vertical">
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="248dp"
+                android:src="@drawable/lany"
+                android:background="@color/cx_ink"
+                android:scaleType="fitCenter"
+                android:contentDescription="Concert poster"
+                android:id="@+id/ivPoster" />
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:orientation="vertical"
                 android:background="@drawable/bg_ticket"
-                android:orientation="vertical">
-
-                <!-- Hero Poster Artwork -->
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
-                    android:layout_height="204dp"
-                    android:layout_margin="16dp"
-                    app:cardCornerRadius="18dp"
-                    app:cardElevation="0dp"
-                    app:strokeWidth="0dp">
-
-                    <FrameLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent">
-
-                        <ImageView
-                            android:id="@+id/ivPoster"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:contentDescription="Concert poster"
-                            android:scaleType="centerCrop"
-                            android:src="@drawable/poster_soundwave" />
-
-                        <TextView
-                            android:id="@+id/tvCityBadge"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="top|start"
-                            android:layout_margin="12dp"
-                            android:background="@drawable/bg_chip_amber"
-                            android:paddingStart="10dp"
-                            android:paddingTop="4dp"
-                            android:paddingEnd="10dp"
-                            android:paddingBottom="4dp"
-                            android:text="Jakarta"
-                            android:textColor="@color/cx_ink"
-                            android:textSize="11sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvStock"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="top|end"
-                            android:layout_margin="12dp"
-                            android:background="@drawable/bg_chip_success"
-                            android:paddingStart="10dp"
-                            android:paddingTop="4dp"
-                            android:paddingEnd="10dp"
-                            android:paddingBottom="4dp"
-                            android:text="45 tickets left"
-                            android:textColor="@color/cx_success"
-                            android:textSize="11sp"
-                            android:textStyle="bold" />
-                    </FrameLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Concert Header & Info -->
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="20dp">
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:paddingStart="24dp"
-                    android:paddingEnd="24dp"
-                    android:paddingBottom="16dp">
-
-                    <TextView
-                        android:id="@+id/tvArtist"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Hindia &amp; .Feast"
-                        android:textColor="@color/cx_violet"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvTitle"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:fontFamily="sans-serif-black"
-                        android:text="Nusantara Soundwave Tour 2026"
-                        android:textColor="@color/cx_ink"
-                        android:textSize="22sp" />
-
-                    <!-- Event Perks Badges -->
+                    android:padding="20dp">
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <ImageView
-                            android:layout_width="14dp"
-                            android:layout_height="14dp"
-                            android:src="@drawable/ic_check_circle"
-                            app:tint="@color/cx_success" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="5dp"
-                            android:text="Instant E-Ticket  •  Doors 18:00 WIB  •  Official Partner"
-                            android:textColor="@color/cx_text_secondary"
-                            android:textSize="11.5sp" />
-                    </LinearLayout>
-
-                    <!-- Info Highlights Grid -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:background="@drawable/bg_chip_violet"
                         android:orientation="horizontal"
-                        android:padding="12dp">
-
-                        <LinearLayout
+                        android:layout_marginTop="4dp"
+                        android:gravity="center_vertical">
+                        <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:text="Jakarta"
+                            android:textSize="12sp"
+                            android:textColor="@color/cx_text_secondary"
                             android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="DATE"
-                                android:textColor="@color/cx_text_secondary"
-                                android:textSize="10sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/tvDate"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="14 Nov 2026"
-                                android:textColor="@color/cx_ink"
-                                android:textSize="14sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-
-                        <View
-                            android:layout_width="1dp"
-                            android:layout_height="match_parent"
-                            android:layout_marginStart="10dp"
-                            android:layout_marginEnd="10dp"
-                            android:background="@color/cx_stroke_selector" />
-
-                        <LinearLayout
-                            android:layout_width="0dp"
+                            android:id="@+id/tvCityBadge" />
+                        <TextView
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="TICKET PRICE"
-                                android:textColor="@color/cx_text_secondary"
-                                android:textSize="10sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/tvPrice"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="Rp 750.000"
-                                android:textColor="@color/cx_violet"
-                                android:textSize="15sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
+                            android:text="200 tickets left"
+                            android:textSize="12sp"
+                            android:textColor="@color/cx_ink"
+                            android:paddingHorizontal="8dp"
+                            android:paddingVertical="4dp"
+                            android:id="@+id/tvStock" />
                     </LinearLayout>
-
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="LANY"
+                        android:textSize="14sp"
+                        android:textColor="@color/cx_violet"
+                        android:layout_marginTop="16dp"
+                        android:id="@+id/tvArtist" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="A Beautiful Blur World Tour"
+                        android:textSize="24sp"
+                        android:textColor="@color/cx_ink"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:id="@+id/tvTitle" />
+                    <Space android:layout_width="match_parent" android:layout_height="18dp" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/cx_divider" />
+                    <Space android:layout_width="match_parent" android:layout_height="16dp" />
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
                         <ImageView
-                            android:layout_width="16dp"
-                            android:layout_height="16dp"
-                            android:src="@drawable/ic_location"
-                            app:tint="@color/cx_violet" />
-
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_calendar"
+                            app:tint="@color/cx_text_secondary" />
                         <TextView
-                            android:id="@+id/tvVenue"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="6dp"
-                            android:text="Indonesia Arena"
-                            android:textColor="@color/cx_ink"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvCity"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="5dp"
-                            android:text="• Jakarta"
-                            android:textColor="@color/cx_text_secondary"
-                            android:textSize="14sp" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:text="About This Show"
-                        android:textColor="@color/cx_ink"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvDescription"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:lineSpacingMultiplier="1.3"
-                        android:text="Concert description..."
-                        android:textColor="@color/cx_text_secondary"
-                        android:textSize="13.5sp" />
-
-                    <!-- Stylized Interactive Venue Map Preview Card -->
-                    <com.google.android.material.card.MaterialCardView
-                        android:id="@+id/cardMapPreview"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="18dp"
-                        android:clickable="true"
-                        android:focusable="true"
-                        app:cardBackgroundColor="@color/cx_paper_alt"
-                        app:cardCornerRadius="16dp"
-                        app:cardElevation="0dp"
-                        app:strokeColor="@color/cx_stroke_selector"
-                        app:strokeWidth="1.5dp">
-
-                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="vertical">
-
-                            <ImageView
-                                android:layout_width="match_parent"
-                                android:layout_height="120dp"
-                                android:contentDescription="Venue map preview"
-                                android:scaleType="centerCrop"
-                                android:src="@drawable/bg_map_grid" />
-
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:background="@android:color/white"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal"
-                                android:padding="12dp">
-
-                                <LinearLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:orientation="vertical">
-
-                                    <TextView
-                                        android:id="@+id/tvMapMarkerName"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:text="Indonesia Arena, Jakarta"
-                                        android:textColor="@color/cx_ink"
-                                        android:textSize="14sp"
-                                        android:textStyle="bold" />
-
-                                    <TextView
-                                        android:id="@+id/tvMapCoordinates"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginTop="2dp"
-                                        android:text="Lat: -6.2153, Lng: 106.8036"
-                                        android:textColor="@color/cx_text_secondary"
-                                        android:textSize="12sp" />
-                                </LinearLayout>
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:background="@drawable/bg_chip_amber"
-                                    android:paddingStart="10dp"
-                                    android:paddingTop="5dp"
-                                    android:paddingEnd="10dp"
-                                    android:paddingBottom="5dp"
-                                    android:text="Map Pin"
-                                    android:textColor="@color/cx_ink"
-                                    android:textSize="11sp"
-                                    android:textStyle="bold" />
-                            </LinearLayout>
-                        </LinearLayout>
-                    </com.google.android.material.card.MaterialCardView>
-                </LinearLayout>
-
-                <!-- Perforated Ticket Divider -->
-                <FrameLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="24dp">
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="2dp"
-                        android:layout_gravity="center_vertical"
-                        android:layout_marginStart="20dp"
-                        android:layout_marginEnd="20dp"
-                        android:background="@drawable/bg_dash"
-                        android:layerType="software" />
-
-                    <View
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_marginStart="-12dp"
-                        android:background="@drawable/bg_notch" />
-
-                    <View
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_gravity="end"
-                        android:layout_marginEnd="-12dp"
-                        android:background="@drawable/bg_notch" />
-                </FrameLayout>
-
-                <!-- Interactive Buy Ticket Checkout Form -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:paddingStart="24dp"
-                    android:paddingTop="8dp"
-                    android:paddingEnd="24dp"
-                    android:paddingBottom="24dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Select Ticket Quantity"
-                        android:textColor="@color/cx_ink"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
-
-                    <!-- Quick Quantity Presets -->
-                    <com.google.android.material.chip.ChipGroup
-                        android:id="@+id/chipGroupQtyPresets"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        app:singleLine="true">
-
-                        <com.google.android.material.chip.Chip
-                            android:id="@+id/chipQty1"
-                            style="@style/Widget.Material3.Chip.Suggestion"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="1 Ticket" />
-
-                        <com.google.android.material.chip.Chip
-                            android:id="@+id/chipQty2"
-                            style="@style/Widget.Material3.Chip.Suggestion"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="2 Tickets" />
-
-                        <com.google.android.material.chip.Chip
-                            android:id="@+id/chipQty4"
-                            style="@style/Widget.Material3.Chip.Suggestion"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="4 Tickets" />
-                    </com.google.android.material.chip.ChipGroup>
-
-                    <!-- Stepper + EditText Row -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <ImageView
-                            android:id="@+id/btnMinus"
-                            android:layout_width="48dp"
-                            android:layout_height="52dp"
-                            android:background="@drawable/bg_stepper_btn"
-                            android:clickable="true"
-                            android:contentDescription="Decrease quantity"
-                            android:focusable="true"
-                            android:padding="13dp"
-                            android:src="@drawable/ic_remove"
-                            app:tint="@color/cx_ink" />
-
-                        <com.google.android.material.textfield.TextInputLayout
-                            style="@style/Widget.ConcertX.TextInputLayout"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="10dp"
-                            android:layout_marginEnd="10dp"
-                            android:layout_weight="1"
-                            android:hint="Quantity">
-
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/etQuantity"
-                                style="@style/Widget.ConcertX.EditText"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:gravity="center"
-                                android:inputType="number"
-                                android:maxLength="3" />
-                        </com.google.android.material.textfield.TextInputLayout>
-
-                        <ImageView
-                            android:id="@+id/btnPlus"
-                            android:layout_width="48dp"
-                            android:layout_height="52dp"
-                            android:background="@drawable/bg_stepper_btn"
-                            android:clickable="true"
-                            android:contentDescription="Increase quantity"
-                            android:focusable="true"
-                            android:padding="13dp"
-                            android:src="@drawable/ic_add"
-                            app:tint="@color/cx_violet" />
-                    </LinearLayout>
-
-                    <!-- Order Breakdown -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Service Fee"
-                            android:textColor="@color/cx_text_secondary"
-                            android:textSize="12.5sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Rp 0 (Promo)"
-                            android:textColor="@color/cx_success"
-                            android:textSize="12.5sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Total Estimate"
-                            android:textColor="@color/cx_ink"
+                            android:text="29 Oct 2026"
                             android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvSubtotal"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Rp 0"
-                            android:textColor="@color/cx_violet"
-                            android:textSize="18sp"
-                            android:textStyle="bold" />
+                            android:textColor="@color/cx_ink"
+                            android:layout_marginStart="10dp"
+                            android:id="@+id/tvDate" />
                     </LinearLayout>
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnBuy"
-                        style="@style/Widget.ConcertX.Button"
+                    <Space android:layout_width="match_parent" android:layout_height="12dp" />
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:enabled="false"
-                        android:text="Buy Ticket" />
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_location"
+                            app:tint="@color/cx_text_secondary" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1">
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Indonesia Arena"
+                                android:textSize="14sp"
+                                android:textColor="@color/cx_ink"
+                                android:id="@+id/tvVenue" />
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Jakarta"
+                                android:textSize="12sp"
+                                android:textColor="@color/cx_text_secondary"
+                                android:id="@+id/tvCity" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <Space android:layout_width="match_parent" android:layout_height="20dp" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="About the show"
+                        android:textSize="18sp"
+                        android:textColor="@color/cx_ink"
+                        android:fontFamily="sans-serif-medium" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Concert description"
+                        android:textSize="14sp"
+                        android:textColor="@color/cx_text_secondary"
+                        android:lineSpacingExtra="4dp"
+                        android:layout_marginTop="8dp"
+                        android:id="@+id/tvDescription" />
+                    <Space android:layout_width="match_parent" android:layout_height="22dp" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/cx_divider" />
+                    <Space android:layout_width="match_parent" android:layout_height="20dp" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="Your tickets"
+                            android:textSize="18sp"
+                            android:textColor="@color/cx_ink"
+                            android:layout_weight="1"
+                            android:fontFamily="sans-serif-medium" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Rp 1.500.000"
+                            android:textSize="14sp"
+                            android:textColor="@color/cx_ink"
+                            android:fontFamily="sans-serif-medium"
+                            android:id="@+id/tvPrice" />
+                    </LinearLayout>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Price per ticket"
+                        android:textSize="12sp"
+                        android:textColor="@color/cx_text_secondary"
+                        android:gravity="end"
+                        android:layout_marginTop="4dp" />
+                    <com.google.android.material.chip.ChipGroup
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/chipGroupQtyPresets"
+                        app:singleLine="false"
+                        android:layout_marginTop="10dp">
+                        <com.google.android.material.chip.Chip
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/chipQty1"
+                            android:text="1 ticket"
+                            style="@style/Widget.ConcertX.Chip"
+                            android:checkable="false" />
+                        <com.google.android.material.chip.Chip
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/chipQty2"
+                            android:text="2 tickets"
+                            style="@style/Widget.ConcertX.Chip"
+                            android:checkable="false" />
+                        <com.google.android.material.chip.Chip
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/chipQty4"
+                            android:text="4 tickets"
+                            style="@style/Widget.ConcertX.Chip"
+                            android:checkable="false" />
+                    </com.google.android.material.chip.ChipGroup>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center_vertical">
+                        <ImageView
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:src="@drawable/ic_remove"
+                            android:padding="13dp"
+                            android:contentDescription="Decrease quantity"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:clickable="true"
+                            android:focusable="true"
+                            app:tint="@color/cx_ink"
+                            android:id="@+id/btnMinus" />
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginHorizontal="10dp"
+                            android:hint="Quantity"
+                            android:id="@+id/tilQuantity"
+                            style="@style/Widget.ConcertX.TextInputLayout">
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:id="@+id/etQuantity"
+                                android:inputType="number"
+                                android:maxLength="4"
+                                android:gravity="center"
+                                android:imeOptions="actionDone"
+                                style="@style/Widget.ConcertX.EditText" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                        <ImageView
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:src="@drawable/ic_add"
+                            android:padding="13dp"
+                            android:contentDescription="Increase quantity"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:clickable="true"
+                            android:focusable="true"
+                            app:tint="@color/cx_ink"
+                            android:id="@+id/btnPlus" />
+                    </LinearLayout>
+                    <Space android:layout_width="match_parent" android:layout_height="12dp" />
                 </LinearLayout>
-
             </LinearLayout>
         </LinearLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:background="@color/cx_paper"
+        android:gravity="center_vertical">
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_weight="1">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Total"
+                android:textSize="12sp"
+                android:textColor="@color/cx_text_secondary" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Rp 0"
+                android:textSize="18sp"
+                android:textColor="@color/cx_ink"
+                android:fontFamily="sans-serif-medium"
+                android:id="@+id/tvSubtotal" />
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/btnBuy"
+            android:text="Buy tickets"
+            style="@style/Widget.ConcertX.Button"
+            android:enabled="false"
+            android:layout_marginStart="12dp"
+            android:paddingHorizontal="22dp" />
+    </LinearLayout>
 </LinearLayout>

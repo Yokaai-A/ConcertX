@@ -8,6 +8,7 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import androidx.core.widget.doAfterTextChanged
 
 class TransactionAdapter(
     private var items: List<TransactionWithConcert>,
@@ -29,6 +30,10 @@ class TransactionAdapter(
         val etUpdateQuantity: EditText = view.findViewById(R.id.etUpdateQuantity)
         val btnUpdate: Button = view.findViewById(R.id.btnUpdate)
         val btnDelete: Button = view.findViewById(R.id.btnDelete)
+
+        init {
+            etUpdateQuantity.doAfterTextChanged { etUpdateQuantity.error = null }
+        }
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TransactionViewHolder {
@@ -45,7 +50,7 @@ class TransactionAdapter(
         holder.tvTicketCode.text = "PASS #CX-%04d".format(item.transaction.transactionId)
         holder.tvTitle.text = item.concert.title
         holder.tvVenue.text = "${item.concert.venue}, ${item.concert.city}"
-        holder.tvDate.text = item.concert.date
+        holder.tvDate.text = ConcertRepository.formatDate(item.concert.date)
         holder.tvQuantity.text = if (qty == 1) "1 Ticket" else "$qty Tickets"
         holder.tvTotalPrice.text = ConcertRepository.formatRupiah(qty * item.concert.price)
         holder.etUpdateQuantity.setText("")

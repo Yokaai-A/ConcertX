@@ -22,7 +22,6 @@ class ConcertAdapter(
         val tvTitle: TextView = view.findViewById(R.id.tvTitle)
         val tvVenue: TextView = view.findViewById(R.id.tvVenue)
         val tvCity: TextView = view.findViewById(R.id.tvCity)
-        val tvCityBadge: TextView = view.findViewById(R.id.tvCityBadge)
         val tvDate: TextView = view.findViewById(R.id.tvDate)
         val tvPrice: TextView = view.findViewById(R.id.tvPrice)
     }
@@ -39,15 +38,17 @@ class ConcertAdapter(
         val userId = SessionManager.userId(ctx)
 
         holder.ivPoster.setImageResource(ConcertRepository.posterResId(concert.image))
-        holder.tvArtist.text = concert.artist
+        holder.tvArtist.text = concert.artist.uppercase()
         holder.tvTitle.text = concert.title
         holder.tvVenue.text = concert.venue
-        holder.tvCity.text = "• ${concert.city}"
-        holder.tvCityBadge.text = concert.city
-        holder.tvDate.text = concert.date
+        holder.tvCity.text = concert.city
+        holder.tvDate.text = ConcertRepository.formatDate(concert.date)
         holder.tvPrice.text = ConcertRepository.formatRupiah(concert.price)
 
         val isSaved = ConcertRepository.isSaved(userId, concert.concertId)
+        holder.ivPoster.contentDescription = "${concert.artist} concert poster"
+        holder.ivFavorite.contentDescription =
+            if (isSaved) "Remove ${concert.artist} from saved concerts" else "Save ${concert.artist} concert"
         holder.ivFavorite.setImageResource(
             if (isSaved) R.drawable.ic_heart_filled else R.drawable.ic_heart_outline
         )
@@ -59,7 +60,8 @@ class ConcertAdapter(
                 onFavoriteClick.invoke(concert)
             } else {
                 ConcertRepository.toggleSaved(userId, concert.concertId)
-                notifyItemChanged(holder.bindingAdapterPosition)
+                val position = holder.bindingAdapterPosition
+                if (position != RecyclerView.NO_POSITION) notifyItemChanged(position)
             }
         }
 
@@ -76,8 +78,8 @@ class ConcertAdapter(
             }
             else -> {
                 holder.tvStockBadge.text = "${concert.stock} left"
-                holder.tvStockBadge.setBackgroundResource(R.drawable.bg_chip_success)
-                holder.tvStockBadge.setTextColor(ContextCompat.getColor(ctx, R.color.cx_success))
+                holder.tvStockBadge.background = null
+                holder.tvStockBadge.setTextColor(ContextCompat.getColor(ctx, R.color.cx_text_secondary))
             }
         }
 

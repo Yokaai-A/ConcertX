@@ -68,13 +68,14 @@ class TransactionsFragment : Fragment() {
         view.findViewById<TextView>(R.id.tvPassArtist).text = item.concert.artist
         view.findViewById<TextView>(R.id.tvPassVenue).text =
             "${item.concert.venue}, ${item.concert.city}"
-        view.findViewById<TextView>(R.id.tvPassDate).text = item.concert.date
+        view.findViewById<TextView>(R.id.tvPassDate).text = ConcertRepository.formatDate(item.concert.date)
         view.findViewById<TextView>(R.id.tvPassHolder).text = username
-        view.findViewById<TextView>(R.id.tvPassAdmit).text = "ADMIT $qty • GATE A"
+        view.findViewById<TextView>(R.id.tvPassAdmit).text = if (qty == 1) "1 ticket" else "$qty tickets"
         view.findViewById<Button>(R.id.btnClosePass).setOnClickListener { sheet.dismiss() }
 
         sheet.setContentView(view)
         sheet.show()
+        sheet.behavior.state = com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_EXPANDED
     }
 
     private fun loadTransactions() {

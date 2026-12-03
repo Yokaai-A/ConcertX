@@ -10,6 +10,10 @@
         <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
         <item name="colorPrimary">@color/cx_violet</item>
         <item name="colorControlActivated">@color/cx_violet</item>
+        <item name="colorSurface">@color/cx_paper</item>
+        <item name="colorOnSurface">@color/cx_ink</item>
+        <item name="colorOnSurfaceVariant">@color/cx_text_secondary</item>
+        <item name="colorSecondaryContainer">@color/cx_paper_alt</item>
     </style>
 
     <!-- Main app screens (Home, Detail, Search): deep indigo header + light ticket-paper body -->
@@ -21,6 +25,11 @@
         <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
         <item name="colorPrimary">@color/cx_violet</item>
         <item name="colorControlActivated">@color/cx_violet</item>
+        <item name="colorSurface">@color/cx_paper</item>
+        <item name="colorOnSurface">@color/cx_ink</item>
+        <item name="colorOnSurfaceVariant">@color/cx_text_secondary</item>
+        <item name="colorSecondaryContainer">@color/cx_paper_alt</item>
+        <item name="chipStyle">@style/Widget.ConcertX.Chip</item>
     </style>
 
     <style name="Widget.ConcertX.TextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
@@ -52,6 +61,8 @@
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:letterSpacing">0</item>
+        <item name="elevation">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
     </style>
 
     <style name="Widget.ConcertX.Button.Secondary" parent="Widget.MaterialComponents.Button.OutlinedButton">
@@ -81,5 +92,16 @@
         <item name="android:letterSpacing">0</item>
         <item name="elevation">0dp</item>
         <item name="android:stateListAnimator">@null</item>
+    </style>
+    <style name="Widget.ConcertX.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/cx_chip_background</item>
+        <item name="chipStrokeColor">@color/cx_divider</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="android:textColor">@color/cx_ink</item>
+        <item name="android:textSize">13sp</item>
+        <item name="chipMinHeight">36dp</item>
+        <item name="ensureMinTouchTargetSize">true</item>
+        <item name="chipMinTouchTargetSize">48dp</item>
+        <item name="checkedIconVisible">false</item>
     </style>
 </resources>

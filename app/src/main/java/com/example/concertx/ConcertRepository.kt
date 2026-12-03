@@ -12,77 +12,17 @@ object ConcertRepository {
 
     private var nextTransactionId = 1
 
+    // UI fixture copied from the assignment JSON. Persistent storage is deferred.
     private val concerts = mutableListOf(
-        Concert(
-            concertId = 1,
-            title = "Nusantara Soundwave Tour 2026",
-            artist = "Hindia & .Feast",
-            venue = "Indonesia Arena",
-            city = "Jakarta",
-            latitude = -6.2153,
-            longitude = 106.8036,
-            date = "14 Nov 2026",
-            price = 750000,
-            image = "poster_soundwave",
-            description = "An electrifying full-production arena night celebrating Indonesian alternative rock and indie anthems with 360-degree stage visuals and special guest collaborations.",
-            stock = 45
-        ),
-        Concert(
-            concertId = 2,
-            title = "Midnight Harmonies Live",
-            artist = "Tulus",
-            venue = "Jogja Expo Center",
-            city = "Jogjakarta",
-            latitude = -7.7956,
-            longitude = 110.3865,
-            date = "22 Nov 2026",
-            price = 550000,
-            image = "poster_harmonies",
-            description = "An intimate orchestral concert experience featuring rearranged classics, acoustic storytelling, and warm stage lighting in the heart of Jogjakarta.",
-            stock = 30
-        ),
-        Concert(
-            concertId = 3,
-            title = "East Java Electric Fest",
-            artist = "Rich Brian & NIKI",
-            venue = "Grand City Convex",
-            city = "Surabaya",
-            latitude = -7.2575,
-            longitude = 112.7521,
-            date = "05 Dec 2026",
-            price = 950000,
-            image = "poster_electric",
-            description = "A high-energy homecoming showcase bringing world-class hip-hop, R&B, and synth-pop performances to Surabaya's premier convention hall.",
-            stock = 60
-        ),
-        Concert(
-            concertId = 4,
-            title = "Senja Akustik Sessions",
-            artist = "Payung Teduh x Pusakata",
-            venue = "Jogja Expo Center",
-            city = "Jogjakarta",
-            latitude = -7.7956,
-            longitude = 110.3865,
-            date = "12 Dec 2026",
-            price = 420000,
-            image = "poster_senja",
-            description = "A poetic evening of folk-jazz melodies, brass arrangements, and timeless sing-along ballads under warm amber stage lights.",
-            stock = 25
-        ),
-        Concert(
-            concertId = 5,
-            title = "Jakarta Rock Revival",
-            artist = "Sheila On 7",
-            venue = "Indonesia Arena",
-            city = "Jakarta",
-            latitude = -6.2153,
-            longitude = 106.8036,
-            date = "19 Dec 2026",
-            price = 680000,
-            image = "poster_revival",
-            description = "Relive two decades of iconic Indonesian pop-rock hits in a massive stadium sing-along celebration.",
-            stock = 18
-        )
+        Concert(1, "Lany: A Beautiful Blur World Tour", "Lany", "Indonesia Arena", "Jakarta",
+            -6.2153, 106.8036, "2026-10-29", 1500000, "lany",
+            "Lany brings their dreamy synth-pop sound to Jakarta as part of their world tour, performing fan favorites and songs from their latest album.", 200),
+        Concert(2, "NIKI: Buzz World Tour", "NIKI", "Jogja Expo Center", "Jogjakarta",
+            -7.7956, 110.3865, "2026-07-04", 950000, "niki",
+            "Indonesian-born singer NIKI returns home for an intimate show featuring her soulful vocals and introspective songwriting.", 150),
+        Concert(3, "Tulus: Manusia Tour", "Tulus", "Grand City Convex", "Surabaya",
+            -7.2575, 112.7521, "2026-05-01", 450000, "tulus",
+            "Tulus brings his soulful ballads and latest album tracks to an intimate venue in Surabaya.", 100)
     )
 
     private val transactions = mutableListOf<Transaction>()
@@ -202,7 +142,16 @@ object ConcertRepository {
         return "Rp ${formatter.format(amount)}"
     }
 
+    fun formatDate(date: String): String = runCatching {
+        java.time.LocalDate.parse(date).format(
+            java.time.format.DateTimeFormatter.ofPattern("dd MMM yyyy", Locale.ENGLISH)
+        )
+    }.getOrDefault(date)
+
     fun posterResId(image: String): Int = when (image) {
+        "lany" -> R.drawable.lany
+        "niki" -> R.drawable.niki
+        "tulus" -> R.drawable.tulus
         "poster_soundwave" -> R.drawable.poster_soundwave
         "poster_harmonies" -> R.drawable.poster_harmonies
         "poster_electric" -> R.drawable.poster_electric

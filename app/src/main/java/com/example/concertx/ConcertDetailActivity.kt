@@ -65,27 +65,10 @@ class ConcertDetailActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvTitle).text = concert.title
         findViewById<TextView>(R.id.tvArtist).text = concert.artist
         findViewById<TextView>(R.id.tvVenue).text = concert.venue
-        findViewById<TextView>(R.id.tvCity).text = "• ${concert.city}"
-        findViewById<TextView>(R.id.tvDate).text = concert.date
+        findViewById<TextView>(R.id.tvCity).text = concert.city
+        findViewById<TextView>(R.id.tvDate).text = ConcertRepository.formatDate(concert.date)
         findViewById<TextView>(R.id.tvPrice).text = ConcertRepository.formatRupiah(concert.price)
         findViewById<TextView>(R.id.tvDescription).text = concert.description
-
-        findViewById<TextView>(R.id.tvMapMarkerName).text = "${concert.venue}, ${concert.city}"
-        findViewById<TextView>(R.id.tvMapCoordinates).text =
-            "Lat: ${concert.latitude}, Lng: ${concert.longitude}"
-
-        findViewById<View>(R.id.cardMapPreview).setOnClickListener {
-            AlertDialog.Builder(this)
-                .setTitle(concert.venue)
-                .setMessage(
-                    "City: ${concert.city}\n" +
-                        "Latitude: ${concert.latitude}\n" +
-                        "Longitude: ${concert.longitude}\n\n" +
-                        "Google Maps SDK marker will appear here once Maps integration is enabled."
-                )
-                .setPositiveButton("OK", null)
-                .show()
-        }
 
         tvStock = findViewById(R.id.tvStock)
         tvSubtotal = findViewById(R.id.tvSubtotal)
@@ -93,7 +76,7 @@ class ConcertDetailActivity : AppCompatActivity() {
         btnBuy = findViewById(R.id.btnBuy)
 
         refreshStock(concert)
-        setBuyButtonState(null, concert)
+        setBuyButtonState(etQuantity.text.toString().trim().toIntOrNull(), concert)
 
         // Quick preset chips
         findViewById<View>(R.id.chipQty1).setOnClickListener { applyPresetQty(1, concert) }
@@ -156,7 +139,7 @@ class ConcertDetailActivity : AppCompatActivity() {
                     .setTitle("Tickets Confirmed!")
                     .setMessage(
                         "You secured $qty ticket(s) for ${concert.title} ($total).\n\n" +
-                            "Your e-ticket pass is now ready in My Tickets."
+                            "Your order details are now available in My Tickets."
                     )
                     .setPositiveButton("View My E-Tickets") { _, _ ->
                         startActivity(Intent(this, HomeActivity::class.java).apply {
@@ -184,6 +167,7 @@ class ConcertDetailActivity : AppCompatActivity() {
 
     private fun refreshFavoriteIcon(userId: Int, concertId: Int) {
         val isSaved = ConcertRepository.isSaved(userId, concertId)
+        ivFavorite.contentDescription = if (isSaved) "Remove from saved concerts" else "Save concert"
         ivFavorite.setImageResource(
             if (isSaved) R.drawable.ic_heart_filled else R.drawable.ic_heart_outline
         )
@@ -213,16 +197,24 @@ class ConcertDetailActivity : AppCompatActivity() {
     }
 
     private fun setBuyButtonState(qty: Int?, concert: Concert) {
-        val isValid = qty != null && qty > 0
+        val isValid = qty != null && qty > 0 && qty <= concert.stock
         btnBuy.isEnabled = isValid
         btnBuy.alpha = if (isValid) 1.0f else 0.45f
-        if (qty != null && qty > 0) {
+        findViewById<com.google.android.material.textfield.TextInputLayout>(R.id.tilQuantity).error = when {
+            etQuantity.text.isNullOrBlank() -> null
+            qty == null || qty <= 0 -> "Enter a quantity greater than 0"
+            qty > concert.stock -> "Only ${concert.stock} tickets available"
+            else -> null
+        }
+        findViewById<View>(R.id.btnMinus).isEnabled = qty != null && qty > 0
+        findViewById<View>(R.id.btnPlus).isEnabled = concert.stock > 0 && (qty ?: 0) < concert.stock
+        if (isValid) {
             val total = ConcertRepository.formatRupiah(qty * concert.price)
             tvSubtotal.text = total
-            btnBuy.text = if (qty == 1) "Buy 1 Ticket • $total" else "Buy $qty Tickets • $total"
+            btnBuy.text = if (qty == 1) "Buy 1 ticket" else "Buy $qty tickets"
         } else {
             tvSubtotal.text = "Rp 0"
-            btnBuy.text = "Buy Ticket"
+            btnBuy.text = if (concert.stock == 0) "Sold out" else "Buy tickets"
         }
     }
 

@@ -53,7 +53,7 @@ class ProfileFragment : Fragment() {
             AlertDialog.Builder(ctx)
                 .setTitle("ConcertX Help & FAQ")
                 .setMessage(
-                    "• E-Ticket Entry: Open My Tickets and tap any ticket card to display your QR Pass at the venue gate.\n\n" +
+                    "• Order Details: Open My Tickets and tap any ticket card to see the concert, ticket holder, and quantity.\n\n" +
                         "• Modify Order: Adjust ticket quantity directly in My Tickets using Update or cancel anytime via Delete.\n\n" +
                         "• Saved Concerts: You currently have $savedCount saved concert(s) in your Home wishlist."
                 )
@@ -90,10 +90,6 @@ class ProfileFragment : Fragment() {
         tvStatOrders.text = orders.toString()
         tvStatTickets.text = tickets.toString()
         tvStatSpent.text = ConcertRepository.formatRupiah(spent)
-        tvMemberTier.text = when {
-            tickets >= 5 -> "VIP Backstage"
-            tickets >= 2 -> "Gold Pass Member"
-            else -> "ConcertX Member"
-        }
+        tvMemberTier.text = "ConcertX member"
     }
 }
