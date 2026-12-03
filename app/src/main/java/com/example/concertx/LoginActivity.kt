@@ -83,6 +83,7 @@ class LoginActivity : AppCompatActivity() {
         startActivity(Intent(this, OtpActivity::class.java).apply {
             putExtra("USER_ID", user.id)
             putExtra("USERNAME", user.username)
+            putExtra("EMAIL", user.email)
             putExtra("PHONE", user.phone)
         })
     }

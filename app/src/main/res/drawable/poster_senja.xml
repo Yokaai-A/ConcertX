@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="200dp"
+    android:height="240dp"
+    android:viewportWidth="200"
+    android:viewportHeight="240">
+
+    <path android:pathData="M0,0h200v240h-200z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="100"
+                android:endY="240"
+                android:startX="100"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#271754" android:offset="0" />
+                <item android:color="#6A3FA0" android:offset="0.55" />
+                <item android:color="#D97B38" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Sunset disk -->
+    <path
+        android:fillColor="#FFB300"
+        android:pathData="M100,122m-46,0a46,46 0,1 1,92 0a46,46 0,1 1,-92 0" />
+    <path
+        android:fillColor="#FFD54F"
+        android:fillAlpha="0.55"
+        android:pathData="M100,122m-60,0a60,60 0,1 1,120 0a60,60 0,1 1,-120 0" />
+
+    <!-- Horizon hills -->
+    <path
+        android:fillColor="#1E1240"
+        android:fillAlpha="0.65"
+        android:pathData="M0,155 Q50,128 110,155 T200,145 L200,240 L0,240 Z" />
+    <path
+        android:fillColor="#160C33"
+        android:pathData="M0,185 Q70,162 135,188 T200,180 L200,240 L0,240 Z" />
+</vector>

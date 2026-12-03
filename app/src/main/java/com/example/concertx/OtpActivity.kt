@@ -16,6 +16,7 @@ class OtpActivity : AppCompatActivity() {
 
     private var userId = -1
     private var username = ""
+    private var email = ""
     private var phone = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -24,6 +25,7 @@ class OtpActivity : AppCompatActivity() {
 
         userId = intent.getIntExtra("USER_ID", -1)
         username = intent.getStringExtra("USERNAME") ?: ""
+        email = intent.getStringExtra("EMAIL") ?: ""
         phone = intent.getStringExtra("PHONE") ?: ""
 
         findViewById<TextView>(R.id.tvOtpInfo).text = "Enter the 6-digit code sent to $phone"
@@ -40,7 +42,7 @@ class OtpActivity : AppCompatActivity() {
                 OtpManager.Result.EXPIRED -> toast("OTP code has expired, please resend a new code")
                 OtpManager.Result.WRONG -> toast("Invalid OTP code")
                 OtpManager.Result.OK -> {
-                    SessionManager.start(this, userId, username)
+                    SessionManager.start(this, userId, username, email, phone)
                     OtpManager.clear()
                     startActivity(Intent(this, HomeActivity::class.java).apply {
                         flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

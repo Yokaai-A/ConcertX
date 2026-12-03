@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="200dp"
+    android:height="240dp"
+    android:viewportWidth="200"
+    android:viewportHeight="240">
+
+    <path android:pathData="M0,0h200v240h-200z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="180"
+                android:endY="240"
+                android:startX="20"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#1E1240" android:offset="0" />
+                <item android:color="#4A2CA8" android:offset="0.5" />
+                <item android:color="#8C52FF" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Glowing moon / spotlight halo -->
+    <path
+        android:fillAlpha="0.2"
+        android:fillColor="#FFB300"
+        android:pathData="M100,96m-68,0a68,68 0,1 1,136 0a68,68 0,1 1,-136 0" />
+    <path
+        android:fillColor="#FFB300"
+        android:pathData="M100,96m-42,0a42,42 0,1 1,84 0a42,42 0,1 1,-84 0" />
+    <path
+        android:fillColor="#1E1240"
+        android:pathData="M116,86m-36,0a36,36 0,1 1,72 0a36,36 0,1 1,-72 0" />
+
+    <!-- Stars -->
+    <path
+        android:fillColor="#FAF7FF"
+        android:pathData="M34,38l3,8l8,3l-8,3l-3,8l-3,-8l-8,-3l8,-3z M160,46l2,5l5,2l-5,2l-2,5l-2,-5l-5,-2l5,-2z M48,140l2,4l4,2l-4,2l-2,4l-2,-4l-4,-2l4,-2z" />
+
+    <!-- Flowing acoustic waves -->
+    <path
+        android:fillColor="#FAF7FF"
+        android:fillAlpha="0.18"
+        android:pathData="M0,175 Q50,145 100,175 T200,175 L200,240 L0,240 Z" />
+    <path
+        android:fillColor="#FFB300"
+        android:fillAlpha="0.28"
+        android:pathData="M0,198 Q50,172 100,198 T200,198 L200,240 L0,240 Z" />
+</vector>

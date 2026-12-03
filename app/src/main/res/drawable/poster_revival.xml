@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="200dp"
+    android:height="240dp"
+    android:viewportWidth="200"
+    android:viewportHeight="240">
+
+    <path android:pathData="M0,0h200v240h-200z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="200"
+                android:endY="240"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#1E1240" android:offset="0" />
+                <item android:color="#5B247A" android:offset="0.55" />
+                <item android:color="#C84B31" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Radiating arena stage beams -->
+    <path
+        android:fillAlpha="0.22"
+        android:fillColor="#FFB300"
+        android:pathData="M100,175 L10,0 L45,0 Z M100,175 L78,0 L122,0 Z M100,175 L155,0 L190,0 Z" />
+
+    <!-- Bold star crest -->
+    <path
+        android:fillColor="#FFB300"
+        android:pathData="M100,45 L114,82 L154,84 L122,108 L133,146 L100,124 L67,146 L78,108 L46,84 L86,82 Z" />
+    <path
+        android:fillColor="#1E1240"
+        android:pathData="M100,72 L107,92 L128,93 L111,106 L117,126 L100,114 L83,126 L89,106 L72,93 L93,92 Z" />
+
+    <!-- Stage crowd silhouette -->
+    <path
+        android:fillColor="#120B2B"
+        android:pathData="M0,200 L20,188 L40,202 L62,184 L85,200 L108,186 L132,202 L156,184 L180,200 L200,188 L200,240 L0,240 Z" />
+</vector>

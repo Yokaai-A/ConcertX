@@ -7,4 +7,12 @@
     <color name="cx_violet">#5B3FD1</color>         <!-- links, focus, cursor -->
     <color name="cx_text_secondary">#6B6490</color>
     <color name="cx_stroke_selector">#D6CFEA</color>
+    <color name="cx_ink_surface">#2B1C58</color>
+    <color name="cx_paper_alt">#EFE8FF</color>
+    <color name="cx_amber_soft">#FFF3D1</color>
+    <color name="cx_danger">#D32F2F</color>
+    <color name="cx_danger_soft">#FDECEC</color>
+    <color name="cx_success">#2E7D32</color>
+    <color name="cx_success_soft">#E8F5E9</color>
+    <color name="cx_divider">#E6DFF5</color>
 </resources>

@@ -5,11 +5,19 @@ import android.content.Context
 object SessionManager {
     private const val PREF = "concertx_session"
 
-    fun start(context: Context, userId: Int, username: String) {
+    fun start(
+        context: Context,
+        userId: Int,
+        username: String,
+        email: String = "",
+        phone: String = ""
+    ) {
         context.getSharedPreferences(PREF, Context.MODE_PRIVATE).edit()
             .putBoolean("logged_in", true)
             .putInt("user_id", userId)
             .putString("username", username)
+            .putString("email", email)
+            .putString("phone", phone)
             .apply()
     }
 
@@ -22,7 +30,39 @@ object SessionManager {
     fun username(context: Context) =
         context.getSharedPreferences(PREF, Context.MODE_PRIVATE).getString("username", "") ?: ""
 
+    fun email(context: Context) =
+        context.getSharedPreferences(PREF, Context.MODE_PRIVATE).getString("email", "") ?: ""
+
+    fun phone(context: Context) =
+        context.getSharedPreferences(PREF, Context.MODE_PRIVATE).getString("phone", "") ?: ""
+
     fun logout(context: Context) {
         context.getSharedPreferences(PREF, Context.MODE_PRIVATE).edit().clear().apply()
+    }
+
+    fun getRecentSearches(context: Context): List<String> {
+        val raw = context.getSharedPreferences(PREF, Context.MODE_PRIVATE)
+            .getString("recent_searches", "") ?: ""
+        if (raw.isBlank()) return emptyList()
+        return raw.split("|").filter { it.isNotBlank() }
+    }
+
+    fun addRecentSearch(context: Context, query: String) {
+        val clean = query.trim().replace("|", "")
+        if (clean.length < 2) return
+        val current = getRecentSearches(context)
+            .filterNot { it.equals(clean, ignoreCase = true) }
+            .toMutableList()
+        current.add(0, clean)
+        val trimmed = current.take(5).joinToString("|")
+        context.getSharedPreferences(PREF, Context.MODE_PRIVATE).edit()
+            .putString("recent_searches", trimmed)
+            .apply()
+    }
+
+    fun clearRecentSearches(context: Context) {
+        context.getSharedPreferences(PREF, Context.MODE_PRIVATE).edit()
+            .remove("recent_searches")
+            .apply()
     }
 }

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="140dp"
+    android:viewportWidth="320"
+    android:viewportHeight="140">
+
+    <!-- Soft map canvas -->
+    <path
+        android:fillColor="#EFE8FF"
+        android:pathData="M0,0h320v140h-320z" />
+
+    <!-- Park / block shapes -->
+    <path
+        android:fillColor="#E3D9FB"
+        android:pathData="M16,14h70v38h-70z M112,10h92v42h-92z M226,18h76v44h-76z M22,74h86v50h-86z M132,80h82v46h-82z M236,84h68v42h-68z" />
+
+    <!-- Road network -->
+    <path
+        android:pathData="M0,62 L320,62 M100,0 L100,140 M214,0 L214,140 M0,118 L320,100"
+        android:strokeColor="#FAF7FF"
+        android:strokeWidth="6" />
+    <path
+        android:pathData="M0,24 L320,34"
+        android:strokeColor="#FAF7FF"
+        android:strokeWidth="3.5" />
+
+    <!-- Venue pin radar rings -->
+    <path
+        android:fillAlpha="0.16"
+        android:fillColor="#5B3FD1"
+        android:pathData="M160,62m-34,0a34,34 0,1 1,68 0a34,34 0,1 1,-68 0" />
+    <path
+        android:fillAlpha="0.28"
+        android:fillColor="#5B3FD1"
+        android:pathData="M160,62m-18,0a18,18 0,1 1,36 0a18,18 0,1 1,-36 0" />
+    <path
+        android:fillColor="#5B3FD1"
+        android:pathData="M160,36c-9.94,0 -18,8.06 -18,18 0,13.5 18,32 18,32s18,-18.5 18,-32c0,-9.94 -8.06,-18 -18,-18z" />
+    <path
+        android:fillColor="#FFB300"
+        android:pathData="M160,54m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+</vector>
