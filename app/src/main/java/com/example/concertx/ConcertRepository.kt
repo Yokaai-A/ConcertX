@@ -1,32 +1,60 @@
 package com.example.concertx
 
+import android.content.Context
+import com.android.volley.Request
+import com.android.volley.toolbox.JsonArrayRequest
+import com.android.volley.toolbox.Volley
 import java.text.NumberFormat
 import java.util.Locale
 
 /**
- * Temporary in-memory repository for Concerts and Transactions.
- * Structured to mirror the ConcertX ERD so SQLite + Volley can be plugged in later
- * without changing UI/UX code.
+ * SQLite-backed catalogue and transactions used by the current UI.
  */
 object ConcertRepository {
 
-    private var nextTransactionId = 1
+    private lateinit var appContext: Context
+    private lateinit var database: DatabaseHelper
 
-    // UI fixture copied from the assignment JSON. Persistent storage is deferred.
-    private val concerts = mutableListOf(
-        Concert(1, "Lany: A Beautiful Blur World Tour", "Lany", "Indonesia Arena", "Jakarta",
-            -6.2153, 106.8036, "2026-10-29", 1500000, "lany",
-            "Lany brings their dreamy synth-pop sound to Jakarta as part of their world tour, performing fan favorites and songs from their latest album.", 200),
-        Concert(2, "NIKI: Buzz World Tour", "NIKI", "Jogja Expo Center", "Jogjakarta",
-            -7.7956, 110.3865, "2026-07-04", 950000, "niki",
-            "Indonesian-born singer NIKI returns home for an intimate show featuring her soulful vocals and introspective songwriting.", 150),
-        Concert(3, "Tulus: Manusia Tour", "Tulus", "Grand City Convex", "Surabaya",
-            -7.2575, 112.7521, "2026-05-01", 450000, "tulus",
-            "Tulus brings his soulful ballads and latest album tracks to an intimate venue in Surabaya.", 100)
-    )
+    fun initialize(context: Context) {
+        appContext = context.applicationContext
+        database = DatabaseHelper(appContext)
+    }
 
-    private val transactions = mutableListOf<Transaction>()
+    private val concerts: List<Concert> get() = database.getConcerts()
+
     private val savedByUser = mutableMapOf<Int, MutableSet<Int>>()
+
+    private const val API_URL =
+        "https://gist.githubusercontent.com/axelkrnwn/31139c9cfee4aca4acee3a36907a8c7e/raw/f4be1d6783d4331363e92b1bc450bf77259ea07c/concertx.json"
+
+    /** Fetch and parse the assignment JSON. Keep the cached catalogue on network errors. */
+    fun fetchConcerts(context: Context, onComplete: (Boolean) -> Unit) {
+        val request = JsonArrayRequest(Request.Method.GET, API_URL, null,
+            { response ->
+                try {
+                    val fetched = (0 until response.length()).map { index ->
+                        val item = response.getJSONObject(index)
+                        Concert(
+                            item.getInt("concertId"), item.getString("title"),
+                            item.getString("artist"), item.getString("venue"),
+                            item.getString("city"), item.getDouble("latitude"),
+                            item.getDouble("longitude"), item.getString("date"),
+                            item.getInt("price"), item.getString("image"),
+                            item.getString("description"), item.getInt("stock")
+                        )
+                    }
+                    if (fetched.isEmpty()) {
+                        onComplete(false)
+                    } else {
+                        database.saveConcerts(fetched)
+                        onComplete(true)
+                    }
+                } catch (_: Exception) {
+                    onComplete(false)
+                }
+            }, { onComplete(false) })
+        Volley.newRequestQueue(context.applicationContext).add(request)
+    }
 
     enum class SortMode(val label: String) {
         DEFAULT("Recommended"),
@@ -40,7 +68,7 @@ object ConcertRepository {
     fun getFeaturedConcerts(): List<Concert> = concerts.take(3)
 
     fun getConcertById(concertId: Int): Concert? =
-        concerts.find { it.concertId == concertId }
+        database.getConcert(concertId)
 
     fun isSaved(userId: Int, concertId: Int): Boolean =
         savedByUser[userId]?.contains(concertId) == true
@@ -81,61 +109,18 @@ object ConcertRepository {
         }
     }
 
-    fun searchConcerts(query: String): List<Concert> {
-        val q = query.trim().lowercase()
-        if (q.isEmpty()) return getAllConcerts()
-        return concerts.filter {
-            it.title.lowercase().contains(q) ||
-                it.artist.lowercase().contains(q) ||
-                it.city.lowercase().contains(q)
-        }
-    }
+    fun searchConcerts(query: String): List<Concert> = database.getConcerts(query)
 
-    fun getTransactionsForUser(userId: Int): List<TransactionWithConcert> {
-        return transactions
-            .filter { it.userId == userId }
-            .mapNotNull { tx ->
-                val concert = getConcertById(tx.concertId) ?: return@mapNotNull null
-                TransactionWithConcert(tx, concert)
-            }
-    }
+    fun getTransactionsForUser(userId: Int): List<TransactionWithConcert> = database.getTransactions(userId)
 
-    fun buyTickets(userId: Int, concertId: Int, quantity: Int): Boolean {
-        val concert = getConcertById(concertId) ?: return false
-        if (quantity <= 0 || quantity > concert.stock) return false
+    fun buyTickets(userId: Int, concertId: Int, quantity: Int): Boolean =
+        database.buyTickets(userId, concertId, quantity)
 
-        concert.stock -= quantity
-        transactions.add(
-            Transaction(
-                transactionId = nextTransactionId++,
-                userId = userId,
-                concertId = concertId,
-                quantity = quantity
-            )
-        )
-        return true
-    }
+    fun updateTransactionQuantity(transactionId: Int, newQuantity: Int): Boolean =
+        database.changeTransaction(SessionManager.userId(appContext), transactionId, newQuantity)
 
-    fun updateTransactionQuantity(transactionId: Int, newQuantity: Int): Boolean {
-        if (newQuantity <= 0) return false
-        val tx = transactions.find { it.transactionId == transactionId } ?: return false
-        val concert = getConcertById(tx.concertId) ?: return false
-
-        val diff = newQuantity - tx.quantity
-        if (diff > concert.stock) return false
-
-        concert.stock -= diff
-        tx.quantity = newQuantity
-        return true
-    }
-
-    fun deleteTransaction(transactionId: Int): Boolean {
-        val index = transactions.indexOfFirst { it.transactionId == transactionId }
-        if (index == -1) return false
-        val tx = transactions.removeAt(index)
-        getConcertById(tx.concertId)?.let { it.stock += tx.quantity }
-        return true
-    }
+    fun deleteTransaction(transactionId: Int): Boolean =
+        database.changeTransaction(SessionManager.userId(appContext), transactionId, null)
 
     fun formatRupiah(amount: Int): String {
         val formatter = NumberFormat.getNumberInstance(Locale.forLanguageTag("id-ID"))
@@ -166,7 +151,7 @@ object ConcertRepository {
     }
 
     fun getTotalTicketsForUser(userId: Int): Int =
-        transactions.filter { it.userId == userId }.sumOf { it.quantity }
+        getTransactionsForUser(userId).sumOf { it.transaction.quantity }
 
     fun getTotalSpentForUser(userId: Int): Int =
         getTransactionsForUser(userId).sumOf { it.transaction.quantity * it.concert.price }

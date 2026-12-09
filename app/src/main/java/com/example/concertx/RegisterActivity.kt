@@ -16,6 +16,9 @@ class RegisterActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_register)
+        androidx.core.view.WindowInsetsControllerCompat(window, window.decorView)
+            .isAppearanceLightStatusBars = false
+        if (savedInstanceState == null) findViewById<android.view.View>(android.R.id.content).enterSoftly()
         db = DatabaseHelper(this)
 
         val etUsername = findViewById<EditText>(R.id.etUsername)

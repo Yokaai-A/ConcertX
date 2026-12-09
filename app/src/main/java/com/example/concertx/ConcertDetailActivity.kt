@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
+import android.view.inputmethod.EditorInfo
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
@@ -13,6 +14,11 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import com.google.android.gms.maps.CameraUpdateFactory
+import com.google.android.gms.maps.SupportMapFragment
+import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.MarkerOptions
+import com.google.android.material.appbar.AppBarLayout
 
 class ConcertDetailActivity : AppCompatActivity() {
 
@@ -22,10 +28,15 @@ class ConcertDetailActivity : AppCompatActivity() {
     private lateinit var etQuantity: EditText
     private lateinit var btnBuy: Button
     private lateinit var ivFavorite: ImageView
+    private var lastQuantityError: String? = null
+    private var clearingPurchasedQuantity = false
+    private var currentToast: Toast? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_concert_detail)
+        androidx.core.view.WindowInsetsControllerCompat(window, window.decorView)
+            .isAppearanceLightStatusBars = false
 
         concertId = intent.getIntExtra("CONCERT_ID", -1)
         val concert = ConcertRepository.getConcertById(concertId)
@@ -42,6 +53,7 @@ class ConcertDetailActivity : AppCompatActivity() {
         refreshFavoriteIcon(userId, concert.concertId)
 
         ivFavorite.setOnClickListener {
+            ivFavorite.pulseFeedback()
             val saved = ConcertRepository.toggleSaved(userId, concert.concertId)
             refreshFavoriteIcon(userId, concert.concertId)
             toast(if (saved) "Saved to your wishlist" else "Removed from wishlist")
@@ -69,6 +81,16 @@ class ConcertDetailActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvDate).text = ConcertRepository.formatDate(concert.date)
         findViewById<TextView>(R.id.tvPrice).text = ConcertRepository.formatRupiah(concert.price)
         findViewById<TextView>(R.id.tvDescription).text = concert.description
+        val heading = findViewById<TextView>(R.id.tvDetailHeading)
+        heading.text = concert.title
+        findViewById<AppBarLayout>(R.id.detailAppBar).addOnOffsetChangedListener(
+            AppBarLayout.OnOffsetChangedListener { appBar, offset ->
+                val progress = if (appBar.totalScrollRange == 0) 0f
+                    else (-offset.toFloat() / appBar.totalScrollRange).coerceIn(0f, 1f)
+                heading.alpha = ((progress - 0.55f) / 0.45f).coerceIn(0f, 1f)
+            }
+        )
+        showVenueMap(concert)
 
         tvStock = findViewById(R.id.tvStock)
         tvSubtotal = findViewById(R.id.tvSubtotal)
@@ -108,31 +130,38 @@ class ConcertDetailActivity : AppCompatActivity() {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
             override fun afterTextChanged(s: Editable?) {
-                val qty = s?.toString()?.trim()?.toIntOrNull()
+                val raw = s?.toString()?.trim().orEmpty()
+                val qty = raw.toIntOrNull()
                 setBuyButtonState(qty, concert)
+                if (!clearingPurchasedQuantity) reportQuantityError(raw, concert)
             }
         })
+        etQuantity.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                reportQuantityError(etQuantity.text.toString().trim(), concert, force = true)
+            }
+            false
+        }
 
         btnBuy.setOnClickListener {
             val raw = etQuantity.text.toString().trim()
-            if (raw.isEmpty()) {
-                toast("Quantity must be filled")
+            // Recheck current SQLite stock before committing the purchase.
+            concert.stock = ConcertRepository.getConcertById(concertId)?.stock ?: 0
+            if (reportQuantityError(raw, concert, force = true)) {
+                setBuyButtonState(raw.toIntOrNull(), concert)
+                refreshStock(concert)
                 return@setOnClickListener
             }
-            val qty = raw.toIntOrNull()
-            if (qty == null || qty <= 0) {
-                toast("Quantity must be a number greater than 0")
-                return@setOnClickListener
-            }
-            if (qty > concert.stock) {
-                toast("Quantity exceeds available ticket stock (${concert.stock} left)")
-                return@setOnClickListener
-            }
+            val qty = raw.toInt()
 
             if (ConcertRepository.buyTickets(userId, concert.concertId, qty)) {
                 val total = ConcertRepository.formatRupiah(qty * concert.price)
                 toast("Purchased $qty ticket(s) ($total)!")
+                concert.stock = ConcertRepository.getConcertById(concertId)?.stock ?: 0
+                clearingPurchasedQuantity = true
                 etQuantity.setText("")
+                clearingPurchasedQuantity = false
+                lastQuantityError = null
                 refreshStock(concert)
 
                 AlertDialog.Builder(this)
@@ -153,6 +182,34 @@ class ConcertDetailActivity : AppCompatActivity() {
             } else {
                 toast("Unable to complete ticket purchase")
             }
+        }
+    }
+
+    private fun showVenueMap(concert: Concert) {
+        val status = findViewById<TextView>(R.id.tvMapStatus)
+        if (getString(R.string.maps_api_key).isBlank()) {
+            status.text = "Venue map is currently unavailable."
+            return
+        }
+        val mapFragment = supportFragmentManager.findFragmentByTag("venue-map") as? SupportMapFragment
+            ?: SupportMapFragment.newInstance().also {
+                supportFragmentManager.beginTransaction()
+                    .replace(R.id.venueMapContainer, it, "venue-map")
+                    .commitNow()
+            }
+        mapFragment.getMapAsync { map ->
+            if (isFinishing || isDestroyed) return@getMapAsync
+            // Coordinates and venue name come from this concert's SQLite row.
+            val venueLocation = LatLng(concert.latitude, concert.longitude)
+            map.clear()
+            map.addMarker(MarkerOptions().position(venueLocation).title(concert.venue))
+                ?.showInfoWindow()
+            map.moveCamera(CameraUpdateFactory.newLatLngZoom(venueLocation, 15f))
+            map.uiSettings.isZoomControlsEnabled = true
+            // Keep the surrounding detail page easy to scroll.
+            map.uiSettings.isScrollGesturesEnabled = false
+            map.uiSettings.isTiltGesturesEnabled = false
+            status.visibility = View.GONE
         }
     }
 
@@ -218,5 +275,27 @@ class ConcertDetailActivity : AppCompatActivity() {
         }
     }
 
-    private fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+    /** Returns true for invalid input; identical errors do not queue repeated Toasts. */
+    private fun reportQuantityError(raw: String, concert: Concert, force: Boolean = false): Boolean {
+        val qty = raw.toIntOrNull()
+        val error = when {
+            raw.isEmpty() -> "Quantity must be filled"
+            qty == null || qty <= 0 -> "Quantity must be a number greater than 0"
+            qty > concert.stock -> "Quantity exceeds available ticket stock (${concert.stock} left)"
+            else -> null
+        }
+        if (error != null && (force || error != lastQuantityError)) toast(error)
+        lastQuantityError = error
+        return error != null
+    }
+
+    private fun toast(msg: String) {
+        currentToast?.cancel()
+        currentToast = Toast.makeText(this, msg, Toast.LENGTH_SHORT).also { it.show() }
+    }
+
+    override fun onDestroy() {
+        currentToast?.cancel()
+        super.onDestroy()
+    }
 }

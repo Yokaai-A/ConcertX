@@ -8,8 +8,8 @@ object OtpManager {
     const val COOLDOWN_MS = 30 * 1000L     // 30-second cooldown between resends
     const val MAX_RESENDS = 3              // max resends per login
 
-    // For emulator testing: shows the OTP in a Toast. Set to false before submitting!
-    const val DEBUG_SHOW_OTP = true
+    // Keep OTP out of Toasts in the submitted app.
+    const val DEBUG_SHOW_OTP = false
 
     enum class Result { OK, WRONG, EXPIRED }
 

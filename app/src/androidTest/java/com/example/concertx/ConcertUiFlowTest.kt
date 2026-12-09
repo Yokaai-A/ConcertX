@@ -16,7 +16,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
 
-/** Covers the UI contract against the in-memory fixture; no SMS, Maps, or SQLite setup. */
+/** Covers the UI contract with a registered SQLite user; no SMS or Maps setup. */
 @RunWith(AndroidJUnit4::class)
 class ConcertUiFlowTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
@@ -44,7 +44,10 @@ class ConcertUiFlowTest {
     }
 
     @Test fun discoverSearchBookAndManageTickets() {
-        val userId = 424242
+        val username = "ui-check-${System.nanoTime()}"
+        val db = DatabaseHelper(context)
+        db.registerUser("alya@example.com", username, "081234567890", "test-password")
+        val userId = db.login(username, "test-password")!!.id
         SessionManager.start(context, userId, "Alya", "alya@example.com", "081234567890")
         try {
             ActivityScenario.launch(HomeActivity::class.java).use { home ->
@@ -64,7 +67,7 @@ class ConcertUiFlowTest {
                 // Wait for the search-to-home activity transition before touching the filters.
                 instrumentation.waitForIdleSync()
                 android.os.SystemClock.sleep(400)
-                onView(withId(R.id.btnExploreShows)).perform(click())
+                onView(withId(R.id.homeScroll)).perform(swipeUp())
                 android.os.SystemClock.sleep(400)
                 onView(withId(R.id.rvConcerts)).check(matches(isDisplayed()))
                 onView(withId(R.id.chipJakarta)).perform(scrollTo(), click())
@@ -159,6 +162,8 @@ class ConcertUiFlowTest {
             ConcertRepository.getAllConcerts().filter { ConcertRepository.isSaved(userId, it.concertId) }
                 .forEach { ConcertRepository.toggleSaved(userId, it.concertId) }
             SessionManager.logout(context)
+            db.writableDatabase.delete("Users", "UserID = ?", arrayOf(userId.toString()))
+            db.close()
         }
         ActivityScenario.launch(LoginActivity::class.java).use {
             screenshot("12-login")

@@ -8,6 +8,7 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.DiffUtil
 import androidx.core.widget.doAfterTextChanged
 
 class TransactionAdapter(
@@ -86,7 +87,15 @@ class TransactionAdapter(
     override fun getItemCount(): Int = items.size
 
     fun updateData(newItems: List<TransactionWithConcert>) {
+        val oldItems = items
+        val changes = DiffUtil.calculateDiff(object : DiffUtil.Callback() {
+            override fun getOldListSize() = oldItems.size
+            override fun getNewListSize() = newItems.size
+            override fun areItemsTheSame(old: Int, new: Int) =
+                oldItems[old].transaction.transactionId == newItems[new].transaction.transactionId
+            override fun areContentsTheSame(old: Int, new: Int) = oldItems[old] == newItems[new]
+        })
         items = newItems
-        notifyDataSetChanged()
+        changes.dispatchUpdatesTo(this)
     }
 }

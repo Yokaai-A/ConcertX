@@ -14,20 +14,33 @@ class HomeActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
+        androidx.core.view.WindowInsetsControllerCompat(window, window.decorView)
+            .isAppearanceLightStatusBars = false
         androidx.core.view.WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightNavigationBars = false
 
         bottomNav = findViewById(R.id.bottomNav)
         bottomNav.setOnItemSelectedListener { item ->
+            bottomNav.findViewById<android.view.View>(item.itemId)?.pulseFeedback()
             val fragment: Fragment = when (item.itemId) {
                 R.id.nav_home -> HomeFragment()
                 R.id.nav_transactions -> TransactionsFragment()
                 R.id.nav_profile -> ProfileFragment()
                 else -> HomeFragment()
             }
-            supportFragmentManager.beginTransaction()
-                .setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out)
-                .replace(R.id.fragmentContainer, fragment)
-                .commit()
+            val tag = "tab-${item.itemId}"
+            val existing = supportFragmentManager.findFragmentByTag(tag)
+            val selected = existing ?: fragment
+            val transaction = supportFragmentManager.beginTransaction()
+            if (android.animation.ValueAnimator.areAnimatorsEnabled()) {
+                transaction.setCustomAnimations(R.anim.cx_page_enter, R.anim.cx_page_exit)
+            }
+            supportFragmentManager.fragments.filter { it != selected && !it.isHidden }.forEach {
+                transaction.hide(it).setMaxLifecycle(it, androidx.lifecycle.Lifecycle.State.STARTED)
+            }
+            if (existing == null) transaction.add(R.id.fragmentContainer, selected, tag)
+            else transaction.show(selected)
+            transaction.setMaxLifecycle(selected, androidx.lifecycle.Lifecycle.State.RESUMED)
+                .commitNow()
             true
         }
 
@@ -35,6 +48,7 @@ class HomeActivity : AppCompatActivity() {
         if (savedInstanceState == null) {
             bottomNav.selectedItemId = if (initialTab != -1) initialTab else R.id.nav_home
         }
+        bottomNav.setOnItemReselectedListener { /* Keep the current scroll position. */ }
         refreshTransactionBadge()
     }
 

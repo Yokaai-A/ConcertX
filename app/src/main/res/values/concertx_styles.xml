@@ -104,4 +104,18 @@
         <item name="chipMinTouchTargetSize">48dp</item>
         <item name="checkedIconVisible">false</item>
     </style>
+    <style name="Widget.ConcertX.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/cx_amber</item>
+        <item name="android:width">56dp</item>
+        <item name="android:height">30dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.ConcertX.NavIndicator</item>
+    </style>
+    <style name="ShapeAppearance.ConcertX.NavIndicator" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">10dp</item>
+    </style>
+    <style name="TextAppearance.ConcertX.Navigation" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">11sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
 </resources>

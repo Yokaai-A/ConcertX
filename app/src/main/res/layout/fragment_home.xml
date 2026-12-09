@@ -1,351 +1,302 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/cx_paper">
-    <androidx.core.widget.NestedScrollView
+    android:fillViewport="true"
+    android:background="@color/cx_paper"
+    android:id="@+id/homeScroll"
+    android:clipToPadding="false">
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true"
-        android:id="@+id/homeScroll">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="16dp">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
-            <FrameLayout
+            android:orientation="vertical"
+            android:background="@color/cx_ink"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="20dp"
+            android:paddingBottom="24dp">
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/cx_ink"
-                android:clipChildren="true">
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:id="@+id/ivStage"
-                    android:src="@drawable/stage_live"
-                    android:scaleType="centerCrop"
-                    android:importantForAccessibility="no" />
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="@drawable/bg_stage_shade" />
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
                 <LinearLayout
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:paddingBottom="20dp">
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:paddingStart="20dp"
-                        android:paddingEnd="12dp"
-                        android:paddingTop="14dp"
-                        android:paddingBottom="18dp"
-                        android:background="@android:color/transparent"
-                        android:gravity="center_vertical">
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:layout_weight="1">
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="ConcertX"
-                                android:textSize="28sp"
-                                android:textColor="@color/cx_paper"
-                                android:fontFamily="sans-serif-black" />
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="Your next unforgettable night."
-                                android:textSize="13sp"
-                                android:textColor="@color/cx_ink_soft"
-                                android:layout_marginTop="3dp"
-                                android:id="@+id/tvGreeting" />
-                        </LinearLayout>
-                        <ImageView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:src="@drawable/ic_search"
-                            android:padding="13dp"
-                            android:contentDescription="Search concerts"
-                            android:background="?attr/selectableItemBackgroundBorderless"
-                            android:clickable="true"
-                            android:focusable="true"
-                            app:tint="@color/cx_amber"
-                            android:id="@+id/ivSearch" />
-                    </LinearLayout>
+                    android:layout_weight="1"
+                    android:orientation="vertical">
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="MORE THAN&#10;A PLAYLIST."
-                        android:textSize="34sp"
-                        android:textColor="@android:color/white"
+                        android:text="ConcertX"
+                        android:textSize="26sp"
+                        android:textColor="@color/cx_paper"
                         android:fontFamily="sans-serif-black"
-                        android:letterSpacing="-0.03"
-                        android:layout_marginHorizontal="20dp"
-                        android:layout_marginTop="4dp" />
+                        android:letterSpacing="-0.03" />
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Find your next live moment."
-                        android:textSize="14sp"
+                        android:textSize="13sp"
                         android:textColor="@color/cx_ink_soft"
-                        android:layout_marginHorizontal="20dp"
-                        android:layout_marginTop="6dp" />
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:layout_marginHorizontal="20dp"
-                        android:layout_marginTop="18dp">
-                        <com.google.android.material.button.MaterialButton
-                            android:layout_width="wrap_content"
-                            android:layout_height="48dp"
-                            android:id="@+id/btnExploreShows"
-                            android:text="Find my show"
-                            android:paddingHorizontal="20dp"
-                            android:textSize="14sp"
-                            style="@style/Widget.ConcertX.Button" />
-                        <com.google.android.material.button.MaterialButton
-                            android:layout_width="wrap_content"
-                            android:layout_height="48dp"
-                            android:id="@+id/btnSavedShows"
-                            android:text="@string/home_saved_label"
-                            android:layout_marginStart="10dp"
-                            android:textColor="@android:color/white"
-                            app:strokeColor="@color/cx_ink_soft"
-                            android:textSize="14sp"
-                            style="@style/Widget.ConcertX.Button.Secondary" />
-                    </LinearLayout>
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="52dp"
-                        android:orientation="horizontal"
-                        android:id="@+id/layoutSearchBar"
-                        android:background="@drawable/bg_field"
-                        android:paddingHorizontal="14dp"
-                        android:layout_marginHorizontal="20dp"
-                        android:layout_marginTop="16dp"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:contentDescription="Search by artist, concert, or city"
-                        android:gravity="center_vertical">
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:src="@drawable/ic_search"
-                            app:tint="@color/cx_text_secondary"
-                            android:importantForAccessibility="no" />
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:text="Artist, concert, or city"
-                        android:maxLines="1"
-                        android:ellipsize="end"
-                        android:layout_marginEnd="8dp"
-                            android:textSize="14sp"
-                            android:textColor="@color/cx_text_secondary"
-                            android:layout_weight="1"
-                            android:layout_marginStart="10dp" />
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Search"
-                            android:textSize="13sp"
-                            android:textColor="@color/cx_ink"
-                            android:fontFamily="sans-serif-medium" />
-                    </LinearLayout>
+                        android:layout_marginTop="4dp"
+                        android:id="@+id/tvGreeting" />
                 </LinearLayout>
-            </FrameLayout>
-            <LinearLayout
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_music"
+                    app:tint="@color/cx_amber"
+                    android:importantForAccessibility="no"
+                    android:padding="10dp"
+                    android:background="@drawable/bg_surface_circle" />
+            </LinearLayout>
+            <Space
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="20dp" />
+            <LinearLayout
+                android:id="@+id/layoutSearchBar"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
                 android:orientation="horizontal"
-                android:paddingHorizontal="20dp"
-                android:paddingTop="22dp"
-                android:paddingBottom="12dp"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_field"
+                android:paddingHorizontal="16dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:descendantFocusability="blocksDescendants"
+                android:contentDescription="Search by artist, concert, or city">
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_search"
+                    app:tint="@color/cx_text_secondary"
+                    android:importantForAccessibility="no"
+                    android:id="@+id/ivSearch"
+                    android:clickable="false"
+                    android:focusable="false" />
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="In the spotlight"
-                    android:textSize="20sp"
-                    android:textColor="@color/cx_ink"
                     android:layout_weight="1"
-                    android:fontFamily="sans-serif-medium" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Swipe to explore"
-                    android:textSize="12sp"
+                    android:layout_marginStart="12dp"
+                    android:text="Artist, concert, or city"
+                    android:textSize="14sp"
                     android:textColor="@color/cx_text_secondary"
-                    android:id="@+id/tvFeaturedPosition" />
+                    android:maxLines="1"
+                    android:ellipsize="end" />
             </LinearLayout>
-            <androidx.recyclerview.widget.RecyclerView
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/homeLoadingIndicator"
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginTop="12dp"
+                android:indeterminate="true"
+                android:visibility="gone"
+                app:indicatorColor="@color/cx_amber"
+                app:trackColor="@color/cx_ink_surface" />
+            <TextView
+                android:id="@+id/tvHomeStatus"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:id="@+id/rvFeatured"
-                android:clipToPadding="false"
-                android:paddingStart="20dp"
-                android:paddingEnd="8dp"
-                android:overScrollMode="never" />
-            <HorizontalScrollView
-                android:layout_width="match_parent"
+                android:minHeight="48dp"
+                android:gravity="center_vertical"
+                android:textSize="12sp"
+                android:textColor="@color/cx_ink_soft"
+                android:visibility="gone"
+                android:clickable="true"
+                android:focusable="true"
+                android:accessibilityLiveRegion="polite" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="24dp"
+            android:paddingBottom="14dp">
+            <TextView
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:scrollbars="none"
-                android:paddingHorizontal="20dp"
-                android:clipToPadding="false"
-                android:layout_marginTop="18dp">
-                <com.google.android.material.chip.ChipGroup
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/chipGroupCity"
-                    app:singleLine="true"
-                    app:singleSelection="true"
-                    app:selectionRequired="true">
-                    <com.google.android.material.chip.Chip
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        style="@style/Widget.ConcertX.Chip"
-                        android:id="@+id/chipAll"
-                        android:text="All cities"
-                        android:checked="true" />
-                    <com.google.android.material.chip.Chip
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        style="@style/Widget.ConcertX.Chip"
-                        android:id="@+id/chipJakarta"
-                        android:text="Jakarta"
-                        android:checked="false" />
-                    <com.google.android.material.chip.Chip
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        style="@style/Widget.ConcertX.Chip"
-                        android:id="@+id/chipJogja"
-                        android:text="Jogjakarta"
-                        android:checked="false" />
-                    <com.google.android.material.chip.Chip
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        style="@style/Widget.ConcertX.Chip"
-                        android:id="@+id/chipSurabaya"
-                        android:text="Surabaya"
-                        android:checked="false" />
-                    <com.google.android.material.chip.Chip
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        style="@style/Widget.ConcertX.Chip"
-                        android:id="@+id/chipSaved"
-                        android:text="Saved"
-                        android:checked="false" />
-                </com.google.android.material.chip.ChipGroup>
-            </HorizontalScrollView>
+                android:layout_weight="1"
+                android:text="In the spotlight"
+                android:textSize="22sp"
+                android:fontFamily="sans-serif-black"
+                android:textColor="@color/cx_ink" />
+            <TextView
+                android:id="@+id/tvFeaturedPosition"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 / 0"
+                android:fontFamily="monospace"
+                android:textSize="12sp"
+                android:textColor="@color/cx_text_secondary" />
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/rvFeatured"
+            android:clipToPadding="false"
+            android:paddingStart="24dp"
+            android:paddingEnd="12dp"
+            android:overScrollMode="never" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="28dp">
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:paddingHorizontal="20dp"
-                android:paddingTop="12dp"
-                android:paddingBottom="12dp"
                 android:gravity="center_vertical">
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_weight="1">
+                    android:layout_weight="1"
+                    android:orientation="vertical">
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Find your show"
-                        android:textSize="20sp"
+                        android:text="Explore concerts"
+                        android:textSize="22sp"
                         android:textColor="@color/cx_ink"
-                        android:fontFamily="sans-serif-medium" />
+                        android:fontFamily="sans-serif-black" />
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="3 concerts"
+                        android:text="0 shows"
                         android:textSize="12sp"
                         android:textColor="@color/cx_text_secondary"
+                        android:layout_marginTop="4dp"
                         android:id="@+id/tvShowCount" />
                 </LinearLayout>
                 <LinearLayout
+                    android:id="@+id/layoutSort"
                     android:layout_width="wrap_content"
                     android:layout_height="48dp"
                     android:orientation="horizontal"
-                    android:id="@+id/layoutSort"
-                    android:paddingHorizontal="8dp"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="12dp"
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true"
-                    android:contentDescription="Sort concerts"
-                    android:gravity="center_vertical">
+                    android:contentDescription="Sort concerts">
                     <ImageView
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:src="@drawable/ic_sort"
-                        app:tint="@color/cx_ink" />
+                        app:tint="@color/cx_violet"
+                        android:importantForAccessibility="no" />
                     <TextView
+                        android:id="@+id/tvSortLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Recommended"
+                        android:textColor="@color/cx_violet"
                         android:textSize="12sp"
-                        android:textColor="@color/cx_ink"
-                        android:layout_marginStart="6dp"
-                        android:id="@+id/tvSortLabel" />
+                        android:layout_marginStart="6dp" />
                 </LinearLayout>
             </LinearLayout>
-            <androidx.recyclerview.widget.RecyclerView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:id="@+id/rvConcerts"
-                android:nestedScrollingEnabled="false"
-                android:paddingHorizontal="20dp" />
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:id="@+id/layoutEmptyHome"
-                android:visibility="gone"
-                android:padding="28dp"
-                android:gravity="center">
-                <ImageView
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:src="@drawable/ic_heart_outline"
-                    app:tint="@color/cx_text_secondary" />
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Your wishlist starts here"
-                    android:textSize="18sp"
-                    android:textColor="@color/cx_ink"
-                    android:layout_marginTop="12dp"
-                    android:fontFamily="sans-serif-medium"
-                    android:id="@+id/tvEmptyHomeTitle" />
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Save a concert with the heart and find it here."
-                    android:textSize="14sp"
-                    android:textColor="@color/cx_text_secondary"
-                    android:gravity="center"
-                    android:layout_marginTop="6dp"
-                    android:id="@+id/tvEmptyHomeMessage" />
-                <com.google.android.material.button.MaterialButton
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/btnBrowseAll"
-                    android:text="Explore concerts"
-                    style="@style/Widget.ConcertX.Button.Secondary"
-                    android:layout_marginTop="18dp" />
-            </LinearLayout>
-            <Space android:layout_width="match_parent" android:layout_height="16dp" />
         </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
-</LinearLayout>
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:paddingHorizontal="24dp"
+            android:clipToPadding="false"
+            android:layout_marginTop="12dp">
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupCity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:singleLine="true"
+                app:singleSelection="true"
+                app:selectionRequired="true">
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipAll"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.ConcertX.Chip"
+                    android:text="All cities"
+                    android:checked="true" />
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipJakarta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.ConcertX.Chip"
+                    android:text="Jakarta"
+                    android:checked="false" />
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipJogja"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.ConcertX.Chip"
+                    android:text="Jogjakarta"
+                    android:checked="false" />
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSurabaya"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.ConcertX.Chip"
+                    android:text="Surabaya"
+                    android:checked="false" />
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSaved"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.ConcertX.Chip"
+                    android:text="Saved"
+                    android:checked="false" />
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvConcerts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            android:paddingHorizontal="24dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:id="@+id/layoutEmptyHome"
+            android:padding="32dp"
+            android:gravity="center"
+            android:visibility="gone">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="No concerts available"
+                android:textSize="20sp"
+                android:textColor="@color/cx_ink"
+                android:gravity="center"
+                android:fontFamily="sans-serif-medium"
+                android:id="@+id/tvEmptyHomeTitle" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Try another city or explore all concerts."
+                android:textSize="14sp"
+                android:textColor="@color/cx_text_secondary"
+                android:gravity="center"
+                android:layout_marginTop="8dp"
+                android:id="@+id/tvEmptyHomeMessage" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBrowseAll"
+                style="@style/Widget.ConcertX.Button.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Browse all concerts"
+                android:layout_marginTop="16dp" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

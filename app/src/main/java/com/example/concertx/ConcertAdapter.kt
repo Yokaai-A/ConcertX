@@ -56,6 +56,7 @@ class ConcertAdapter(
             ContextCompat.getColor(ctx, if (isSaved) R.color.cx_danger else R.color.cx_text_secondary)
         )
         holder.ivFavorite.setOnClickListener {
+            holder.ivFavorite.pulseFeedback()
             if (onFavoriteClick != null) {
                 onFavoriteClick.invoke(concert)
             } else {

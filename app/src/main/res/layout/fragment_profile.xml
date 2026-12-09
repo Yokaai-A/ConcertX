@@ -5,302 +5,318 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="@color/cx_ink">
+    android:background="@color/cx_paper">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingBottom="20dp">
-            <FrameLayout
+            android:background="@color/cx_ink"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="24dp"
+            android:paddingBottom="28dp">
+            <TextView
                 android:layout_width="match_parent"
-                android:layout_height="190dp"
-                android:background="@color/cx_ink">
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:src="@drawable/stage_live"
-                    android:scaleType="centerCrop"
-                    android:importantForAccessibility="no" />
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="@drawable/bg_stage_shade" />
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical"
-                    android:gravity="bottom"
-                    android:paddingHorizontal="20dp"
-                    android:paddingBottom="46dp">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Your account"
-                        android:textSize="28sp"
-                        android:textColor="@color/cx_paper"
-                        android:fontFamily="sans-serif-black" />
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Every great night starts here."
-                        android:textSize="14sp"
-                        android:textColor="@color/cx_ink_soft"
-                        android:layout_marginTop="4dp" />
-                </LinearLayout>
-            </FrameLayout>
+                android:layout_height="wrap_content"
+                android:text="Your profile"
+                android:textSize="28sp"
+                android:textColor="@color/cx_paper"
+                android:fontFamily="sans-serif-black" />
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="24dp" />
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@drawable/bg_ticket"
-                android:layout_marginTop="-24dp"
-                android:layout_marginHorizontal="20dp">
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <TextView
+                    android:id="@+id/tvAvatarInitial"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_member_avatar"
+                    android:gravity="center"
+                    android:text="C"
+                    android:textColor="@color/cx_ink"
+                    android:textSize="28sp"
+                    android:fontFamily="sans-serif-black" />
                 <LinearLayout
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_weight="1"
                     android:orientation="vertical"
-                    android:padding="20dp">
-                    <LinearLayout
+                    android:layout_marginStart="16dp">
+                    <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical">
-                        <TextView
-                            android:layout_width="56dp"
-                            android:layout_height="56dp"
-                            android:text="A"
-                            android:textSize="24sp"
-                            android:textColor="@color/cx_amber"
-                            android:background="@drawable/bg_avatar_circle"
-                            android:gravity="center"
-                            android:id="@+id/tvAvatarInitial" />
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:layout_weight="1"
-                            android:layout_marginStart="14dp">
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="Alya"
-                                android:textSize="22sp"
-                                android:textColor="@color/cx_ink"
-                                android:fontFamily="sans-serif-medium"
-                                android:id="@+id/tvProfileUsernameHeader" />
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="ConcertX member"
-                                android:textSize="12sp"
-                                android:textColor="@color/cx_text_secondary"
-                                android:layout_marginTop="4dp"
-                                android:id="@+id/tvMemberTier" />
-                        </LinearLayout>
-                    </LinearLayout>
-                    <LinearLayout
+                        android:text="ConcertX User"
+                        android:textSize="24sp"
+                        android:textColor="@color/cx_paper"
+                        android:fontFamily="sans-serif-medium"
+                        android:id="@+id/tvProfileUsernameHeader" />
+                    <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:paddingVertical="20dp"
-                        android:gravity="center_vertical">
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:layout_weight="1">
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="0"
-                                android:textSize="24sp"
-                                android:textColor="@color/cx_ink"
-                                android:fontFamily="sans-serif-medium"
-                                android:id="@+id/tvStatOrders" />
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="Orders"
-                                android:textSize="12sp"
-                                android:textColor="@color/cx_text_secondary" />
-                        </LinearLayout>
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:layout_weight="1">
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="0"
-                                android:textSize="24sp"
-                                android:textColor="@color/cx_ink"
-                                android:fontFamily="sans-serif-medium"
-                                android:id="@+id/tvStatTickets" />
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="Tickets"
-                                android:textSize="12sp"
-                                android:textColor="@color/cx_text_secondary" />
-                        </LinearLayout>
-                    </LinearLayout>
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:paddingBottom="18dp"
-                        android:gravity="center_vertical">
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:text="Total booked"
-                            android:textSize="14sp"
-                            android:textColor="@color/cx_text_secondary"
-                            android:layout_weight="1" />
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Rp 0"
-                            android:textSize="18sp"
-                            android:textColor="@color/cx_ink"
-                            android:fontFamily="sans-serif-medium"
-                            android:id="@+id/tvStatSpent" />
-                    </LinearLayout>
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/cx_divider" />
-                    <Space android:layout_width="match_parent" android:layout_height="8dp" />
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:paddingVertical="14dp"
-                        android:gravity="center_vertical">
-                        <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:src="@drawable/ic_person"
-                            app:tint="@color/cx_text_secondary" />
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:layout_weight="1"
-                            android:layout_marginStart="14dp">
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="Username"
-                                android:textSize="12sp"
-                                android:textColor="@color/cx_text_secondary" />
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="-"
-                                android:textSize="15sp"
-                                android:textColor="@color/cx_ink"
-                                android:textIsSelectable="true"
-                                android:layout_marginTop="4dp"
-                                android:id="@+id/tvUsername" />
-                        </LinearLayout>
-                    </LinearLayout>
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:paddingVertical="14dp"
-                        android:gravity="center_vertical">
-                        <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:src="@drawable/ic_email"
-                            app:tint="@color/cx_text_secondary" />
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:layout_weight="1"
-                            android:layout_marginStart="14dp">
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="Email"
-                                android:textSize="12sp"
-                                android:textColor="@color/cx_text_secondary" />
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="-"
-                                android:textSize="15sp"
-                                android:textColor="@color/cx_ink"
-                                android:textIsSelectable="true"
-                                android:layout_marginTop="4dp"
-                                android:id="@+id/tvEmail" />
-                        </LinearLayout>
-                    </LinearLayout>
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:paddingVertical="14dp"
-                        android:gravity="center_vertical">
-                        <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:src="@drawable/ic_phone"
-                            app:tint="@color/cx_text_secondary" />
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:layout_weight="1"
-                            android:layout_marginStart="14dp">
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="Phone number"
-                                android:textSize="12sp"
-                                android:textColor="@color/cx_text_secondary" />
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="-"
-                                android:textSize="15sp"
-                                android:textColor="@color/cx_ink"
-                                android:textIsSelectable="true"
-                                android:layout_marginTop="4dp"
-                                android:id="@+id/tvPhone" />
-                        </LinearLayout>
-                    </LinearLayout>
-                    <Space android:layout_width="match_parent" android:layout_height="12dp" />
-                    <com.google.android.material.button.MaterialButton
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:id="@+id/btnViewMyTickets"
-                        android:text="View my tickets"
-                        style="@style/Widget.ConcertX.Button" />
-                    <com.google.android.material.button.MaterialButton
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:id="@+id/btnSupportFaq"
-                        android:text="Help &amp; ticketing FAQ"
-                        style="@style/Widget.ConcertX.Button.Secondary"
-                        android:layout_marginTop="12dp" />
-                    <com.google.android.material.button.MaterialButton
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:id="@+id/btnLogout"
-                        android:text="Logout"
-                        style="@style/Widget.ConcertX.Button.Secondary"
-                        android:layout_marginTop="12dp" />
+                        android:text="ConcertX member"
+                        android:textSize="13sp"
+                        android:textColor="@color/cx_ink_soft"
+                        android:layout_marginTop="5dp"
+                        android:id="@+id/tvMemberTier" />
                 </LinearLayout>
             </LinearLayout>
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="24dp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textSize="26sp"
+                        android:textColor="@color/cx_paper"
+                        android:fontFamily="sans-serif-medium"
+                        android:id="@+id/tvStatOrders" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Orders"
+                        android:textSize="12sp"
+                        android:textColor="@color/cx_ink_soft"
+                        android:layout_marginTop="4dp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textSize="26sp"
+                        android:textColor="@color/cx_paper"
+                        android:fontFamily="sans-serif-medium"
+                        android:id="@+id/tvStatTickets" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Tickets"
+                        android:textSize="12sp"
+                        android:textColor="@color/cx_ink_soft"
+                        android:layout_marginTop="4dp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Rp 0"
+                        android:textSize="20sp"
+                        android:textColor="@color/cx_amber"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="end"
+                        android:id="@+id/tvStatSpent" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Total booked"
+                        android:textSize="12sp"
+                        android:textColor="@color/cx_ink_soft"
+                        android:gravity="end"
+                        android:layout_marginTop="8dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="24dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Account details"
+                android:textSize="20sp"
+                android:textColor="@color/cx_ink"
+                android:fontFamily="sans-serif-black" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Your details are read-only."
+                android:textSize="12sp"
+                android:textColor="@color/cx_text_secondary"
+                android:layout_marginTop="4dp" />
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="8dp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="16dp">
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_person"
+                    app:tint="@color/cx_violet"
+                    android:importantForAccessibility="no"
+                    android:padding="10dp"
+                    android:background="@drawable/bg_soft_circle" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Username"
+                        android:textSize="12sp"
+                        android:textColor="@color/cx_text_secondary" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="-"
+                        android:textSize="16sp"
+                        android:textColor="@color/cx_ink"
+                        android:layout_marginTop="4dp"
+                        android:textIsSelectable="true"
+                        android:id="@+id/tvUsername" />
+                </LinearLayout>
+            </LinearLayout>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/cx_divider" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="16dp">
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_email"
+                    app:tint="@color/cx_violet"
+                    android:importantForAccessibility="no"
+                    android:padding="10dp"
+                    android:background="@drawable/bg_soft_circle" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Email address"
+                        android:textSize="12sp"
+                        android:textColor="@color/cx_text_secondary" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="-"
+                        android:textSize="16sp"
+                        android:textColor="@color/cx_ink"
+                        android:layout_marginTop="4dp"
+                        android:textIsSelectable="true"
+                        android:id="@+id/tvEmail" />
+                </LinearLayout>
+            </LinearLayout>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/cx_divider" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="16dp">
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_phone"
+                    app:tint="@color/cx_violet"
+                    android:importantForAccessibility="no"
+                    android:padding="10dp"
+                    android:background="@drawable/bg_soft_circle" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Phone number"
+                        android:textSize="12sp"
+                        android:textColor="@color/cx_text_secondary" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="-"
+                        android:textSize="16sp"
+                        android:textColor="@color/cx_ink"
+                        android:layout_marginTop="4dp"
+                        android:textIsSelectable="true"
+                        android:id="@+id/tvPhone" />
+                </LinearLayout>
+            </LinearLayout>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/cx_divider" />
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="24dp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnViewMyTickets"
+                style="@style/Widget.ConcertX.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Open ticket wallet"
+                app:icon="@drawable/ic_ticket"
+                app:iconTint="@color/cx_ink" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSupportFaq"
+                style="@style/Widget.ConcertX.Button.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Help &amp; ticketing FAQ"
+                android:layout_marginTop="12dp"
+                app:icon="@drawable/ic_help"
+                app:iconTint="@color/cx_violet" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLogout"
+                style="@style/Widget.ConcertX.Button.Danger"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Log out"
+                android:layout_marginTop="20dp"
+                app:icon="@drawable/ic_logout"
+                app:iconTint="@color/cx_danger" />
         </LinearLayout>
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

@@ -90,7 +90,9 @@ class TransactionsFragment : Fragment() {
 
         val isEmpty = list.isEmpty()
         rvTransactions.visibility = if (isEmpty) View.GONE else View.VISIBLE
+        val enteringEmpty = isEmpty && layoutEmpty.visibility != View.VISIBLE
         layoutEmpty.visibility = if (isEmpty) View.VISIBLE else View.GONE
+        if (enteringEmpty) layoutEmpty.enterSoftly()
 
         (activity as? HomeActivity)?.refreshTransactionBadge()
     }

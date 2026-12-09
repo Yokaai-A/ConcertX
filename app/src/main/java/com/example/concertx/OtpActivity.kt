@@ -22,6 +22,9 @@ class OtpActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_otp)
+        androidx.core.view.WindowInsetsControllerCompat(window, window.decorView)
+            .isAppearanceLightStatusBars = false
+        if (savedInstanceState == null) findViewById<android.view.View>(android.R.id.content).enterSoftly()
 
         userId = intent.getIntExtra("USER_ID", -1)
         username = intent.getStringExtra("USERNAME") ?: ""
