@@ -26,7 +26,6 @@ class HomeFragment : Fragment() {
     private lateinit var chipGroupCity: ChipGroup
 
     private var selectedCity: String = "All"
-    private var savedOnly: Boolean = false
     private var refreshing = false
     private var sortMode: ConcertRepository.SortMode = ConcertRepository.SortMode.DEFAULT
 
@@ -45,7 +44,6 @@ class HomeFragment : Fragment() {
             else "Your next unforgettable night."
 
         selectedCity = savedInstanceState?.getString("city") ?: "All"
-        savedOnly = savedInstanceState?.getBoolean("savedOnly") ?: false
         sortMode = ConcertRepository.SortMode.entries.getOrElse(savedInstanceState?.getInt("sort") ?: 0) {
             ConcertRepository.SortMode.DEFAULT
         }
@@ -56,7 +54,6 @@ class HomeFragment : Fragment() {
         view.findViewById<View>(R.id.layoutSearchBar).setOnClickListener(openSearch)
         view.findViewById<View>(R.id.tvHomeStatus).setOnClickListener { refreshCatalogue() }
 
-        // Horizontal Featured Carousel
         val rvFeatured = view.findViewById<RecyclerView>(R.id.rvFeatured)
         rvFeatured.layoutManager =
             LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
@@ -100,7 +97,6 @@ class HomeFragment : Fragment() {
         chipGroupCity = view.findViewById(R.id.chipGroupCity)
         tvSortLabel.text = sortMode.label
         chipGroupCity.check(when {
-            savedOnly -> R.id.chipSaved
             selectedCity == "Jakarta" -> R.id.chipJakarta
             selectedCity == "Jogjakarta" -> R.id.chipJogja
             selectedCity == "Surabaya" -> R.id.chipSurabaya
@@ -126,11 +122,10 @@ class HomeFragment : Fragment() {
 
         chipGroupCity.setOnCheckedStateChangeListener { _, checkedIds ->
             when (checkedIds.firstOrNull()) {
-                R.id.chipJakarta -> { selectedCity = "Jakarta"; savedOnly = false }
-                R.id.chipJogja -> { selectedCity = "Jogjakarta"; savedOnly = false }
-                R.id.chipSurabaya -> { selectedCity = "Surabaya"; savedOnly = false }
-                R.id.chipSaved -> { selectedCity = "All"; savedOnly = true }
-                else -> { selectedCity = "All"; savedOnly = false }
+                R.id.chipJakarta -> { selectedCity = "Jakarta" }
+                R.id.chipJogja -> { selectedCity = "Jogjakarta" }
+                R.id.chipSurabaya -> { selectedCity = "Surabaya" }
+                else -> { selectedCity = "All" }
             }
             refreshList()
         }
@@ -178,7 +173,6 @@ class HomeFragment : Fragment() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString("city", selectedCity)
-        outState.putBoolean("savedOnly", savedOnly)
         outState.putInt("sort", sortMode.ordinal)
     }
 
@@ -201,7 +195,7 @@ class HomeFragment : Fragment() {
 
     private fun refreshList() {
         val userId = SessionManager.userId(requireContext())
-        val list = ConcertRepository.getConcertsFiltered(selectedCity, savedOnly, userId, sortMode)
+        val list = ConcertRepository.getConcertsFiltered(selectedCity, false, userId, sortMode)
         adapter.updateData(list)
         tvShowCount.text = if (list.size == 1) "1 show" else "${list.size} shows"
 
@@ -209,9 +203,9 @@ class HomeFragment : Fragment() {
         rvConcerts.visibility = if (isEmpty) View.GONE else View.VISIBLE
         layoutEmptyHome.visibility = if (isEmpty) View.VISIBLE else View.GONE
         view?.findViewById<TextView>(R.id.tvEmptyHomeTitle)?.text =
-            if (savedOnly) "Your wishlist starts here" else if (selectedCity == "All") "No concerts available" else "No concerts in $selectedCity"
+            if (selectedCity == "All") "No concerts available" else "No concerts in $selectedCity"
         view?.findViewById<TextView>(R.id.tvEmptyHomeMessage)?.text =
-            if (savedOnly) "Save a concert with the heart and find it here." else "Try another city or explore all concerts."
+            "Try another city or explore all concerts."
     }
 
     private fun openDetail(concertId: Int) {

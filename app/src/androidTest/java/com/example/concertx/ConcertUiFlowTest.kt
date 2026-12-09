@@ -16,7 +16,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
 
-/** Covers the UI contract with a registered SQLite user; no SMS or Maps setup. */
 @RunWith(AndroidJUnit4::class)
 class ConcertUiFlowTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
@@ -33,7 +32,6 @@ class ConcertUiFlowTest {
 
     private fun screenshot(name: String) {
         instrumentation.waitForIdleSync()
-        // Wait for the native activity/dialog transition to finish before capturing pixels.
         android.os.SystemClock.sleep(400)
         val file = File(context.getExternalFilesDir(null), "ui-checks/$name.png")
         file.parentFile!!.mkdirs()
@@ -63,11 +61,18 @@ class ConcertUiFlowTest {
                 onView(withId(R.id.etSearch)).perform(replaceText("NIKI"), pressImeActionButton())
                 onView(withId(R.id.tvResultCount)).check(matches(withText("1 result(s) for \"NIKI\"")))
                 onView(withId(R.id.layoutRecentSearches)).check(matches(not(isDisplayed())))
-                androidx.test.espresso.Espresso.pressBack()
-                // Wait for the search-to-home activity transition before touching the filters.
+                onView(withId(R.id.etSearch)).perform(closeSoftKeyboard())
+                onView(withId(R.id.ivBack)).perform(click())
                 instrumentation.waitForIdleSync()
                 android.os.SystemClock.sleep(400)
-                onView(withId(R.id.homeScroll)).perform(swipeUp())
+                home.onActivity {
+                    val scroll = it.findViewById<androidx.core.widget.NestedScrollView>(R.id.homeScroll)
+                    val catalogue = it.findViewById<RecyclerView>(R.id.rvConcerts)
+                    val bounds = android.graphics.Rect()
+                    catalogue.getDrawingRect(bounds)
+                    scroll.offsetDescendantRectToMyCoords(catalogue, bounds)
+                    scroll.scrollTo(0, bounds.top - (80 * it.resources.displayMetrics.density).toInt())
+                }
                 android.os.SystemClock.sleep(400)
                 onView(withId(R.id.rvConcerts)).check(matches(isDisplayed()))
                 onView(withId(R.id.chipJakarta)).perform(scrollTo(), click())
@@ -80,20 +85,34 @@ class ConcertUiFlowTest {
                     val list = it.findViewById<RecyclerView>(R.id.rvConcerts)
                     assertEquals("Tulus: Manusia Tour", list.getChildAt(0).findViewById<android.widget.TextView>(R.id.tvTitle).text.toString())
                 }
-                onView(withId(R.id.chipSaved)).perform(scrollTo(), click())
-                onView(withId(R.id.tvEmptyHomeTitle)).check(matches(withText("Your wishlist starts here")))
+                onView(withId(R.id.nav_profile)).perform(click())
+                onView(withId(R.id.tvSavedCount)).check(matches(withText("0 saved")))
+                onView(withId(R.id.btnOpenSaved)).perform(scrollTo(), click())
+                onView(withId(R.id.layoutEmptySaved)).check(matches(isDisplayed()))
                 screenshot("02-saved-empty")
-                onView(withId(R.id.btnBrowseAll)).perform(scrollTo(), click())
+                onView(withId(R.id.btnSavedBack)).perform(click())
+                home.onActivity { it.selectTab(R.id.nav_home) }
                 home.onActivity { activity ->
                     val list = activity.findViewById<RecyclerView>(R.id.rvConcerts)
                     assertEquals(3, list.adapter!!.itemCount)
                     list.getChildAt(0).findViewById<android.view.View>(R.id.ivFavorite).performClick()
                 }
-                onView(withId(R.id.chipSaved)).perform(scrollTo(), click())
-                home.onActivity { assertEquals(1, it.findViewById<RecyclerView>(R.id.rvConcerts).adapter!!.itemCount) }
-                home.recreate()
-                onView(withId(R.id.chipSaved)).check(matches(isChecked()))
-                home.onActivity { assertEquals(1, it.findViewById<RecyclerView>(R.id.rvConcerts).adapter!!.itemCount) }
+                onView(withId(R.id.nav_profile)).perform(click())
+                onView(withId(R.id.tvSavedCount)).check(matches(withText("1 saved")))
+                onView(withId(R.id.btnOpenSaved)).perform(scrollTo(), click())
+                onView(withId(R.id.rvSavedConcerts)).check { view, _ -> assertEquals(1, (view as RecyclerView).adapter!!.itemCount) }
+                screenshot("02a-saved-collection")
+                onView(withId(R.id.btnRemoveSaved)).perform(click())
+                onView(withId(R.id.tvSavedResults)).check(matches(withText("0 saved")))
+                onView(withText("Undo")).perform(click())
+                onView(withId(R.id.tvSavedResults)).check(matches(withText("1 saved")))
+                onView(withId(R.id.tvSavedTitle)).perform(click())
+                onView(withId(R.id.btnBuy)).check(matches(not(isEnabled())))
+                androidx.test.espresso.Espresso.pressBack()
+                onView(withId(R.id.tvSavedResults)).check(matches(withText("1 saved")))
+                onView(withId(R.id.btnSavedBack)).perform(click())
+                onView(withId(R.id.tvSavedCount)).check(matches(withText("1 saved")))
+
             }
             ActivityScenario.launch(SearchActivity::class.java).use {
                 onView(withId(R.id.etSearch)).perform(click())
@@ -125,6 +144,7 @@ class ConcertUiFlowTest {
                     onView(withId(R.id.btnBuy)).check(matches(not(isEnabled())))
                 }
                 screenshot("06-invalid-quantity")
+                onView(withId(R.id.chipZoneFestival)).perform(scrollTo(), click())
                 onView(withId(R.id.etQuantity)).perform(scrollTo(), replaceText("2"), closeSoftKeyboard())
                 onView(withId(R.id.btnBuy)).check(matches(isEnabled()))
                 onView(withId(R.id.tvSubtotal)).check(matches(withText("Rp 3.000.000")))
@@ -153,7 +173,19 @@ class ConcertUiFlowTest {
                 onView(withId(R.id.nav_profile)).perform(click())
                 onView(withId(R.id.tvUsername)).check(matches(withText("Alya")))
                 screenshot("11-profile")
-                onView(withId(R.id.btnLogout)).perform(scrollTo(), click())
+                onView(withId(R.id.profileScroll)).perform(object : androidx.test.espresso.ViewAction {
+                    override fun getConstraints() = isAssignableFrom(androidx.core.widget.NestedScrollView::class.java)
+                    override fun getDescription() = "Scroll profile to the actions above the floating navigation"
+                    override fun perform(ui: androidx.test.espresso.UiController, view: android.view.View) {
+                        val scroll = view as androidx.core.widget.NestedScrollView
+                        scroll.scrollTo(0, scroll.getChildAt(0).height)
+                        ui.loopMainThreadUntilIdle()
+                    }
+                })
+                instrumentation.waitForIdleSync()
+                android.os.SystemClock.sleep(400)
+                screenshot("11a-profile-actions")
+                onView(withId(R.id.btnLogout)).perform(click())
                 onView(withText("Cancel")).perform(click())
                 onView(withId(R.id.tvUsername)).check(matches(withText("Alya")))
             }

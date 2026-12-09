@@ -24,6 +24,7 @@ class TransactionAdapter(
         val tvTitle: TextView = view.findViewById(R.id.tvTitle)
         val tvVenue: TextView = view.findViewById(R.id.tvVenue)
         val tvDate: TextView = view.findViewById(R.id.tvDate)
+        val tvZone: TextView = view.findViewById(R.id.tvTicketZone)
         val tvQuantity: TextView = view.findViewById(R.id.tvQuantity)
         val tvTotalPrice: TextView = view.findViewById(R.id.tvTotalPrice)
         val btnTxMinus: View = view.findViewById(R.id.btnTxMinus)
@@ -52,6 +53,7 @@ class TransactionAdapter(
         holder.tvTitle.text = item.concert.title
         holder.tvVenue.text = "${item.concert.venue}, ${item.concert.city}"
         holder.tvDate.text = ConcertRepository.formatDate(item.concert.date)
+        holder.tvZone.text = "Zone: ${item.transaction.zone?.label ?: "General admission"}"
         holder.tvQuantity.text = if (qty == 1) "1 Ticket" else "$qty Tickets"
         holder.tvTotalPrice.text = ConcertRepository.formatRupiah(qty * item.concert.price)
         holder.etUpdateQuantity.setText("")

@@ -2,13 +2,11 @@ package com.example.concertx
 
 import java.security.SecureRandom
 
-/** Keeps the current OTP state in memory (one login attempt at a time). */
 object OtpManager {
-    const val EXPIRY_MS = 3 * 60 * 1000L   // codes expire after 3 minutes
-    const val COOLDOWN_MS = 30 * 1000L     // 30-second cooldown between resends
-    const val MAX_RESENDS = 3              // max resends per login
+    const val EXPIRY_MS = 3 * 60 * 1000L
+    const val COOLDOWN_MS = 30 * 1000L
+    const val MAX_RESENDS = 3
 
-    // Keep OTP out of Toasts in the submitted app.
     const val DEBUG_SHOW_OTP = false
 
     enum class Result { OK, WRONG, EXPIRED }
@@ -21,14 +19,12 @@ object OtpManager {
     var cooldownEndsAt = 0L
         private set
 
-    /** Called on a successful login: resets counters and creates the first code. */
     fun startNewLogin(): String {
         resendCount = 0
         cooldownEndsAt = 0L
         return issue()
     }
 
-    /** Called when "Resend Code" is tapped: new code, counts an attempt, starts cooldown. */
     fun resend(): String {
         resendCount++
         cooldownEndsAt = System.currentTimeMillis() + COOLDOWN_MS
@@ -55,7 +51,6 @@ object OtpManager {
     }
 
     private fun issue(): String {
-        // random six digits (000000-999999, always 6 characters)
         val newCode = "%06d".format(SecureRandom().nextInt(1_000_000))
         code = newCode
         sentAt = System.currentTimeMillis()

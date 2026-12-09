@@ -24,6 +24,23 @@ object SessionManager {
     fun isLoggedIn(context: Context) =
         context.getSharedPreferences(PREF, Context.MODE_PRIVATE).getBoolean("logged_in", false)
 
+    fun hasValidSession(context: Context): Boolean {
+        if (!isLoggedIn(context) || userId(context) <= 0) return false
+        return DatabaseHelper(context).use { it.userExists(userId(context)) }
+    }
+
+    fun requireValidSession(activity: android.app.Activity): Boolean {
+        if (hasValidSession(activity)) return true
+        val expired = isLoggedIn(activity)
+        logout(activity)
+        if (expired) android.widget.Toast.makeText(activity, "Your session expired. Please log in again.", android.widget.Toast.LENGTH_LONG).show()
+        activity.startActivity(android.content.Intent(activity, LoginActivity::class.java).apply {
+            flags = android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK
+        })
+        activity.finish()
+        return false
+    }
+
     fun userId(context: Context) =
         context.getSharedPreferences(PREF, Context.MODE_PRIVATE).getInt("user_id", -1)
 

@@ -6,7 +6,7 @@
     android:viewportWidth="200"
     android:viewportHeight="240">
 
-    <!-- Deep indigo-violet stage backdrop -->
+
     <path android:pathData="M0,0h200v240h-200z">
         <aapt:attr name="android:fillColor">
             <gradient
@@ -22,7 +22,7 @@
         </aapt:attr>
     </path>
 
-    <!-- Diagonal stage spotlights -->
+
     <path
         android:fillAlpha="0.22"
         android:fillColor="#FFB300"
@@ -32,7 +32,7 @@
         android:fillColor="#CFC6F2"
         android:pathData="M140,0 L185,0 L110,240 L40,240 Z" />
 
-    <!-- Concentric soundwave rings -->
+
     <path
         android:pathData="M100,115m-72,0a72,72 0,1 1,144 0a72,72 0,1 1,-144 0"
         android:strokeAlpha="0.25"
@@ -50,7 +50,7 @@
         android:fillColor="#1E1240"
         android:pathData="M100,115m-10,0a10,10 0,1 1,20 0a10,10 0,1 1,-20 0" />
 
-    <!-- Soundwave equalizer bars at bottom -->
+
     <path
         android:fillColor="#FAF7FF"
         android:fillAlpha="0.85"

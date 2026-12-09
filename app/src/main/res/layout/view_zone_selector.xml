@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_marginBottom="24dp">
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Find your spot"
+        android:textSize="24sp"
+        android:fontFamily="sans-serif-black"
+        android:textColor="@color/cx_ink" />
+    <TextView
+        android:id="@+id/tvVenueLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textSize="13sp"
+        android:textColor="@color/cx_text_secondary" />
+    <com.example.concertx.VenueZoneView
+        android:id="@+id/venueZoneView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Illustrative layout · not to scale"
+        android:textSize="12sp"
+        android:textColor="@color/cx_text_secondary" />
+    <RadioGroup
+        android:id="@+id/chipGroupZones"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp">
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/chipZoneFestival"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Festival"
+            android:contentDescription="Festival, standing floor"
+            android:minHeight="76dp"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_zone_option"
+            android:textColor="@color/cx_ink"
+            android:textSize="15sp"
+            android:buttonTint="@color/cx_ink"
+            android:drawablePadding="12dp"
+            android:lineSpacingExtra="3dp" />
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/chipZoneTribune"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tribune"
+            android:contentDescription="Tribune, surrounding seating"
+            android:minHeight="76dp"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_zone_option"
+            android:textColor="@color/cx_ink"
+            android:textSize="15sp"
+            android:buttonTint="@color/cx_ink"
+            android:drawablePadding="12dp"
+            android:lineSpacingExtra="3dp" />
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/chipZoneVip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="VIP"
+            android:contentDescription="VIP, front section near the stage"
+            android:minHeight="76dp"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_zone_option"
+            android:textColor="@color/cx_ink"
+            android:textSize="15sp"
+            android:buttonTint="@color/cx_ink"
+            android:drawablePadding="12dp"
+            android:lineSpacingExtra="3dp" />
+    </RadioGroup>
+    <TextView
+        android:id="@+id/tvSelectedZone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Tap a map section or select a zone."
+        android:textSize="13sp"
+        android:textColor="@color/cx_text_secondary"
+        android:accessibilityLiveRegion="polite" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="All zones use the listed price per ticket."
+        android:textSize="12sp"
+        android:textColor="@color/cx_text_secondary" />
+</LinearLayout>

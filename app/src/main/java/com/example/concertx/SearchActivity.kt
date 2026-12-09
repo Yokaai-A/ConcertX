@@ -31,8 +31,8 @@ class SearchActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_search)
         androidx.core.view.WindowInsetsControllerCompat(window, window.decorView)
-            .isAppearanceLightStatusBars = false
-        androidx.core.view.WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightNavigationBars = false
+            .isAppearanceLightStatusBars = true
+        androidx.core.view.WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightNavigationBars = true
 
         findViewById<ImageView>(R.id.ivBack).setOnClickListener { finish() }
 
@@ -139,7 +139,6 @@ class SearchActivity : AppCompatActivity() {
 
     private fun filterConcerts(query: String) {
         val trimmed = query.trim()
-        // Keep the results reachable with the keyboard open, even after five long searches.
         layoutRecentSearches.visibility = if (trimmed.isEmpty() && chipGroupRecent.childCount > 0) View.VISIBLE else View.GONE
         findViewById<View>(R.id.layoutSuggestions).visibility = if (trimmed.isEmpty()) View.VISIBLE else View.GONE
         val results = ConcertRepository.searchConcerts(trimmed)

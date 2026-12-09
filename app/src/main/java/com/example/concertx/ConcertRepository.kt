@@ -7,9 +7,6 @@ import com.android.volley.toolbox.Volley
 import java.text.NumberFormat
 import java.util.Locale
 
-/**
- * SQLite-backed catalogue and transactions used by the current UI.
- */
 object ConcertRepository {
 
     private lateinit var appContext: Context
@@ -22,12 +19,13 @@ object ConcertRepository {
 
     private val concerts: List<Concert> get() = database.getConcerts()
 
-    private val savedByUser = mutableMapOf<Int, MutableSet<Int>>()
+    private fun savedIds(userId: Int): Set<String> = appContext
+        .getSharedPreferences("concertx_saved", Context.MODE_PRIVATE)
+        .getStringSet("user_$userId", emptySet()).orEmpty().toSet()
 
     private const val API_URL =
         "https://gist.githubusercontent.com/axelkrnwn/31139c9cfee4aca4acee3a36907a8c7e/raw/f4be1d6783d4331363e92b1bc450bf77259ea07c/concertx.json"
 
-    /** Fetch and parse the assignment JSON. Keep the cached catalogue on network errors. */
     fun fetchConcerts(context: Context, onComplete: (Boolean) -> Unit) {
         val request = JsonArrayRequest(Request.Method.GET, API_URL, null,
             { response ->
@@ -71,20 +69,20 @@ object ConcertRepository {
         database.getConcert(concertId)
 
     fun isSaved(userId: Int, concertId: Int): Boolean =
-        savedByUser[userId]?.contains(concertId) == true
+        concertId.toString() in savedIds(userId)
 
     fun toggleSaved(userId: Int, concertId: Int): Boolean {
-        val set = savedByUser.getOrPut(userId) { mutableSetOf() }
-        return if (set.contains(concertId)) {
-            set.remove(concertId)
-            false
-        } else {
-            set.add(concertId)
-            true
-        }
+        val set = savedIds(userId).toMutableSet()
+        val added = if (set.remove(concertId.toString())) false else set.add(concertId.toString())
+        appContext.getSharedPreferences("concertx_saved", Context.MODE_PRIVATE).edit()
+            .putStringSet("user_$userId", set).apply()
+        return added
     }
 
-    fun getSavedCount(userId: Int): Int = savedByUser[userId]?.size ?: 0
+    fun getSavedCount(userId: Int): Int {
+        val ids = savedIds(userId)
+        return concerts.count { it.concertId.toString() in ids }
+    }
 
     fun getConcertsFiltered(
         city: String,
@@ -98,8 +96,8 @@ object ConcertRepository {
             concerts.filter { it.city.equals(city, ignoreCase = true) }
         }
         if (savedOnly) {
-            val savedIds = savedByUser[userId].orEmpty()
-            list = list.filter { it.concertId in savedIds }
+            val savedIds = savedIds(userId)
+            list = list.filter { it.concertId.toString() in savedIds }
         }
         return when (sortMode) {
             SortMode.DEFAULT -> list
@@ -113,8 +111,8 @@ object ConcertRepository {
 
     fun getTransactionsForUser(userId: Int): List<TransactionWithConcert> = database.getTransactions(userId)
 
-    fun buyTickets(userId: Int, concertId: Int, quantity: Int): Boolean =
-        database.buyTickets(userId, concertId, quantity)
+    fun buyTickets(userId: Int, concertId: Int, quantity: Int, zone: TicketZone? = null): Boolean =
+        database.buyTickets(userId, concertId, quantity, zone)
 
     fun updateTransactionQuantity(transactionId: Int, newQuantity: Int): Boolean =
         database.changeTransaction(SessionManager.userId(appContext), transactionId, newQuantity)

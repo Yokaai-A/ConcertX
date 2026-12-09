@@ -21,14 +21,14 @@
         </aapt:attr>
     </path>
 
-    <!-- Perspective laser grid -->
+
     <path
         android:pathData="M0,165 L200,165 M0,185 L200,185 M0,210 L200,210 M100,145 L10,240 M100,145 L60,240 M100,145 L100,240 M100,145 L140,240 M100,145 L190,240"
         android:strokeAlpha="0.32"
         android:strokeColor="#CFC6F2"
         android:strokeWidth="1.5" />
 
-    <!-- Electric diamond prism -->
+
     <path
         android:fillAlpha="0.22"
         android:fillColor="#FFB300"
@@ -38,7 +38,7 @@
         android:strokeColor="#FFB300"
         android:strokeWidth="3.5" />
 
-    <!-- Electric bolt inside prism -->
+
     <path
         android:fillColor="#FFB300"
         android:pathData="M109,58 L76,108 L100,108 L90,150 L126,96 L102,96 Z" />

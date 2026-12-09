@@ -42,6 +42,9 @@ class ProfileFragment : Fragment() {
         tvStatTickets = view.findViewById(R.id.tvStatTickets)
         tvStatSpent = view.findViewById(R.id.tvStatSpent)
         tvMemberTier = view.findViewById(R.id.tvMemberTier)
+        view.findViewById<View>(R.id.btnOpenSaved).setOnClickListener {
+            startActivity(Intent(ctx, SavedConcertsActivity::class.java))
+        }
         refreshStats()
 
         view.findViewById<Button>(R.id.btnViewMyTickets).setOnClickListener {
@@ -55,7 +58,7 @@ class ProfileFragment : Fragment() {
                 .setMessage(
                     "• Order Details: Open My Tickets and tap any ticket card to see the concert, ticket holder, and quantity.\n\n" +
                         "• Modify Order: Adjust ticket quantity directly in My Tickets using Update or cancel anytime via Delete.\n\n" +
-                        "• Saved Concerts: You currently have $savedCount saved concert(s) in your Home wishlist."
+                        "• Saved Concerts: You have $savedCount saved concert(s). Open Saved from Home or Profile to search and sort your collection. Tap a concert to view it, or its heart to remove it."
                 )
                 .setPositiveButton("Got it", null)
                 .show()
@@ -89,7 +92,9 @@ class ProfileFragment : Fragment() {
 
         tvStatOrders.text = orders.toString()
         tvStatTickets.text = tickets.toString()
-        tvStatSpent.text = ConcertRepository.formatRupiah(spent)
+        tvStatSpent.text = "${ConcertRepository.formatRupiah(spent)} total booked"
         tvMemberTier.text = "ConcertX member"
+        val count = ConcertRepository.getSavedCount(userId)
+        view?.findViewById<TextView>(R.id.tvSavedCount)?.text = "$count saved"
     }
 }

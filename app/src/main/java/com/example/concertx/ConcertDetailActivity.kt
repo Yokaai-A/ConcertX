@@ -19,6 +19,8 @@ import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.MarkerOptions
 import com.google.android.material.appbar.AppBarLayout
+import android.widget.RadioGroup
+import android.widget.RadioButton
 
 class ConcertDetailActivity : AppCompatActivity() {
 
@@ -31,9 +33,11 @@ class ConcertDetailActivity : AppCompatActivity() {
     private var lastQuantityError: String? = null
     private var clearingPurchasedQuantity = false
     private var currentToast: Toast? = null
+    private var selectedZone: TicketZone? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!SessionManager.requireValidSession(this)) return
         setContentView(R.layout.activity_concert_detail)
         androidx.core.view.WindowInsetsControllerCompat(window, window.decorView)
             .isAppearanceLightStatusBars = false
@@ -96,11 +100,12 @@ class ConcertDetailActivity : AppCompatActivity() {
         tvSubtotal = findViewById(R.id.tvSubtotal)
         etQuantity = findViewById(R.id.etQuantity)
         btnBuy = findViewById(R.id.btnBuy)
+        selectedZone = TicketZone.fromStorage(savedInstanceState?.getString("selected_zone"))
+        configureZones(concert)
 
         refreshStock(concert)
         setBuyButtonState(etQuantity.text.toString().trim().toIntOrNull(), concert)
 
-        // Quick preset chips
         findViewById<View>(R.id.chipQty1).setOnClickListener { applyPresetQty(1, concert) }
         findViewById<View>(R.id.chipQty2).setOnClickListener { applyPresetQty(2, concert) }
         findViewById<View>(R.id.chipQty4).setOnClickListener { applyPresetQty(4, concert) }
@@ -144,8 +149,14 @@ class ConcertDetailActivity : AppCompatActivity() {
         }
 
         btnBuy.setOnClickListener {
+            if (!SessionManager.requireValidSession(this)) return@setOnClickListener
+            val buyerId = SessionManager.userId(this)
+            val zone = selectedZone
+            if (zone == null) {
+                toast("Choose a ticket zone")
+                return@setOnClickListener
+            }
             val raw = etQuantity.text.toString().trim()
-            // Recheck current SQLite stock before committing the purchase.
             concert.stock = ConcertRepository.getConcertById(concertId)?.stock ?: 0
             if (reportQuantityError(raw, concert, force = true)) {
                 setBuyButtonState(raw.toIntOrNull(), concert)
@@ -154,7 +165,7 @@ class ConcertDetailActivity : AppCompatActivity() {
             }
             val qty = raw.toInt()
 
-            if (ConcertRepository.buyTickets(userId, concert.concertId, qty)) {
+            if (ConcertRepository.buyTickets(buyerId, concert.concertId, qty, zone)) {
                 val total = ConcertRepository.formatRupiah(qty * concert.price)
                 toast("Purchased $qty ticket(s) ($total)!")
                 concert.stock = ConcertRepository.getConcertById(concertId)?.stock ?: 0
@@ -167,7 +178,7 @@ class ConcertDetailActivity : AppCompatActivity() {
                 AlertDialog.Builder(this)
                     .setTitle("Tickets Confirmed!")
                     .setMessage(
-                        "You secured $qty ticket(s) for ${concert.title} ($total).\n\n" +
+                        "You secured $qty ${zone.label} ticket(s) for ${concert.title} ($total).\n\n" +
                             "Your order details are now available in My Tickets."
                     )
                     .setPositiveButton("View My E-Tickets") { _, _ ->
@@ -185,6 +196,56 @@ class ConcertDetailActivity : AppCompatActivity() {
         }
     }
 
+    private fun configureZones(concert: Concert) {
+        val diagram = findViewById<VenueZoneView>(R.id.venueZoneView)
+        val layout = VenueLayout.forVenue(concert.venue)
+        diagram.layoutKind = layout
+        findViewById<TextView>(R.id.tvVenueLayout).text = "${layout.label} · ${concert.venue}"
+        val group = findViewById<RadioGroup>(R.id.chipGroupZones)
+        fun chipId(zone: TicketZone) = when (zone) {
+            TicketZone.FESTIVAL -> R.id.chipZoneFestival
+            TicketZone.TRIBUNE -> R.id.chipZoneTribune
+            TicketZone.VIP -> R.id.chipZoneVip
+        }
+        fun refreshSelection() {
+            diagram.selectedZone = selectedZone
+            findViewById<TextView>(R.id.tvTotalLabel).text = selectedZone?.let { "Total · ${it.label}" } ?: "Total"
+            findViewById<TextView>(R.id.tvSelectedZone).text = selectedZone?.let {
+                "${it.label} selected · highlighted on the map"
+            } ?: "Tap a map section or select a zone."
+            setBuyButtonState(etQuantity.text.toString().trim().toIntOrNull(), concert)
+        }
+        TicketZone.entries.forEach { zone ->
+            val label = "${zone.label}\n${zone.description}"
+            val styled = android.text.SpannableString(label).apply {
+                setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, zone.label.length, 0)
+                setSpan(android.text.style.RelativeSizeSpan(0.8f), zone.label.length + 1, length, 0)
+                setSpan(android.text.style.ForegroundColorSpan(getColor(R.color.cx_text_secondary)), zone.label.length + 1, length, 0)
+            }
+            findViewById<RadioButton>(chipId(zone)).apply {
+                text = styled
+                buttonTintList = android.content.res.ColorStateList.valueOf(getColor(R.color.cx_ink))
+            }
+        }
+        group.setOnCheckedChangeListener { _, checkedId ->
+            selectedZone = when (checkedId) {
+                R.id.chipZoneFestival -> TicketZone.FESTIVAL
+                R.id.chipZoneTribune -> TicketZone.TRIBUNE
+                R.id.chipZoneVip -> TicketZone.VIP
+                else -> null
+            }
+            refreshSelection()
+        }
+        diagram.onZoneSelected = { group.check(chipId(it)) }
+        selectedZone?.let { group.check(chipId(it)) }
+        refreshSelection()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putString("selected_zone", selectedZone?.name)
+        super.onSaveInstanceState(outState)
+    }
+
     private fun showVenueMap(concert: Concert) {
         val status = findViewById<TextView>(R.id.tvMapStatus)
         if (getString(R.string.maps_api_key).isBlank()) {
@@ -199,14 +260,12 @@ class ConcertDetailActivity : AppCompatActivity() {
             }
         mapFragment.getMapAsync { map ->
             if (isFinishing || isDestroyed) return@getMapAsync
-            // Coordinates and venue name come from this concert's SQLite row.
             val venueLocation = LatLng(concert.latitude, concert.longitude)
             map.clear()
             map.addMarker(MarkerOptions().position(venueLocation).title(concert.venue))
                 ?.showInfoWindow()
             map.moveCamera(CameraUpdateFactory.newLatLngZoom(venueLocation, 15f))
             map.uiSettings.isZoomControlsEnabled = true
-            // Keep the surrounding detail page easy to scroll.
             map.uiSettings.isScrollGesturesEnabled = false
             map.uiSettings.isTiltGesturesEnabled = false
             status.visibility = View.GONE
@@ -255,8 +314,8 @@ class ConcertDetailActivity : AppCompatActivity() {
 
     private fun setBuyButtonState(qty: Int?, concert: Concert) {
         val isValid = qty != null && qty > 0 && qty <= concert.stock
-        btnBuy.isEnabled = isValid
-        btnBuy.alpha = if (isValid) 1.0f else 0.45f
+        btnBuy.isEnabled = isValid && selectedZone != null
+        btnBuy.alpha = if (btnBuy.isEnabled) 1.0f else 0.45f
         findViewById<com.google.android.material.textfield.TextInputLayout>(R.id.tilQuantity).error = when {
             etQuantity.text.isNullOrBlank() -> null
             qty == null || qty <= 0 -> "Enter a quantity greater than 0"
@@ -268,14 +327,18 @@ class ConcertDetailActivity : AppCompatActivity() {
         if (isValid) {
             val total = ConcertRepository.formatRupiah(qty * concert.price)
             tvSubtotal.text = total
-            btnBuy.text = if (qty == 1) "Buy 1 ticket" else "Buy $qty tickets"
+            btnBuy.text = if (selectedZone == null) "Select zone" else if (qty == 1) "Buy 1 ticket" else "Buy $qty tickets"
         } else {
             tvSubtotal.text = "Rp 0"
-            btnBuy.text = if (concert.stock == 0) "Sold out" else "Buy tickets"
+            btnBuy.text = when {
+                concert.stock == 0 -> "Sold out"
+                selectedZone == null -> "Select zone"
+                etQuantity.text.isNullOrBlank() -> "Enter quantity"
+                else -> "Check quantity"
+            }
         }
     }
 
-    /** Returns true for invalid input; identical errors do not queue repeated Toasts. */
     private fun reportQuantityError(raw: String, concert: Concert, force: Boolean = false): Boolean {
         val qty = raw.toIntOrNull()
         val error = when {

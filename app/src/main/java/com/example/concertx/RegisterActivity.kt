@@ -70,7 +70,6 @@ class RegisterActivity : AppCompatActivity() {
     }
 
     private fun isValidEmail(email: String): Boolean {
-        // must contain '@' and a domain (e.g. gmail.com)
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) return false
         return email.substringAfter('@').contains('.')
     }

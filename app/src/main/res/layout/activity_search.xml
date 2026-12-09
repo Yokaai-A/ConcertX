@@ -4,23 +4,13 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/cx_ink"
+    android:background="@color/cx_paper"
     android:fitsSystemWindows="true"
     android:orientation="vertical">
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="176dp"
-        android:background="@color/cx_ink">
-        <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:src="@drawable/stage_live"
-            android:scaleType="centerCrop"
-            android:importantForAccessibility="no" />
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@drawable/bg_stage_shade" />
+        android:layout_height="wrap_content"
+        android:background="@color/cx_paper">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -44,7 +34,7 @@
                     android:focusable="true"
                     android:padding="8dp"
                     android:src="@drawable/ic_back"
-                    app:tint="@android:color/white" />
+                    app:tint="@color/cx_ink" />
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -52,7 +42,7 @@
                     android:layout_weight="1"
                     android:fontFamily="sans-serif-medium"
                     android:text="Search Concerts"
-                    android:textColor="@android:color/white"
+                    android:textColor="@color/cx_ink"
                     android:textSize="20sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -62,7 +52,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="12dp"
-                app:boxBackgroundColor="@color/cx_paper"
+                app:boxBackgroundColor="@color/cx_paper_alt"
                 app:boxBackgroundMode="outline"
                 app:endIconMode="clear_text"
                 app:startIconDrawable="@drawable/ic_search"

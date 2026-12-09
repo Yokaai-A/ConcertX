@@ -9,7 +9,7 @@ import java.security.MessageDigest
 data class User(val id: Int, val email: String, val username: String, val phone: String)
 
 class DatabaseHelper(context: Context, databaseName: String = "concertx.db") :
-    SQLiteOpenHelper(context, databaseName, null, 2) {
+    SQLiteOpenHelper(context, databaseName, null, 3) {
 
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
@@ -27,13 +27,13 @@ class DatabaseHelper(context: Context, databaseName: String = "concertx.db") :
                 Latitude REAL, Longitude REAL, Date TEXT,
                 Price INTEGER, Image TEXT, Description TEXT, Stock INTEGER)"""
         )
-        // Quote the SQL keyword to match the assignment ERD.
         db.execSQL(
             """CREATE TABLE "Transaction" (
                 TransactionID INTEGER PRIMARY KEY AUTOINCREMENT,
                 UserID INTEGER NOT NULL,
                 ConcertID INTEGER NOT NULL,
                 Quantity INTEGER NOT NULL,
+                Zone TEXT,
                 FOREIGN KEY (UserID) REFERENCES Users(UserID),
                 FOREIGN KEY (ConcertID) REFERENCES Concerts(ConcertID))"""
         )
@@ -48,12 +48,19 @@ class DatabaseHelper(context: Context, databaseName: String = "concertx.db") :
         if (oldVersion < 2) {
             db.execSQL("ALTER TABLE Transactions RENAME TO \"Transaction\"")
         }
+        if (oldVersion < 3) {
+            db.execSQL("ALTER TABLE \"Transaction\" ADD COLUMN Zone TEXT")
+        }
     }
 
     private fun hash(password: String): String =
         MessageDigest.getInstance("SHA-256")
             .digest(password.toByteArray())
             .joinToString("") { "%02x".format(it) }
+
+    fun userExists(userId: Int): Boolean = readableDatabase.rawQuery(
+        "SELECT 1 FROM Users WHERE UserID = ?", arrayOf(userId.toString())
+    ).use { it.moveToFirst() }
 
     fun isUsernameTaken(username: String): Boolean {
         readableDatabase.rawQuery(
@@ -71,7 +78,6 @@ class DatabaseHelper(context: Context, databaseName: String = "concertx.db") :
         return writableDatabase.insert("Users", null, values) != -1L
     }
 
-    /** Returns the user if username + password match, otherwise null. */
     fun login(username: String, password: String): User? {
         readableDatabase.rawQuery(
             "SELECT UserID, Email, Username, PhoneNumber FROM Users WHERE Username = ? AND Password = ?",
@@ -104,7 +110,6 @@ class DatabaseHelper(context: Context, databaseName: String = "concertx.db") :
         "SELECT * FROM Concerts WHERE ConcertID = ?", arrayOf(id.toString())
     ).use { if (it.moveToFirst()) it.concert() else null }
 
-    /** Refresh metadata without resetting the locally managed remaining stock. */
     fun saveConcerts(concerts: List<Concert>) {
         val db = writableDatabase
         db.beginTransaction()
@@ -128,16 +133,16 @@ class DatabaseHelper(context: Context, databaseName: String = "concertx.db") :
     }
 
     fun getTransactions(userId: Int): List<TransactionWithConcert> = readableDatabase.rawQuery(
-        "SELECT t.TransactionID, t.UserID, t.Quantity, c.* FROM \"Transaction\" t JOIN Concerts c ON c.ConcertID = t.ConcertID WHERE t.UserID = ? ORDER BY t.TransactionID DESC",
+        "SELECT t.TransactionID, t.UserID, t.Quantity, t.Zone, c.* FROM \"Transaction\" t JOIN Concerts c ON c.ConcertID = t.ConcertID WHERE t.UserID = ? ORDER BY t.TransactionID DESC",
         arrayOf(userId.toString())
     ).use { cursor -> buildList {
         while (cursor.moveToNext()) {
             val concert = cursor.concert()
-            add(TransactionWithConcert(Transaction(cursor.getInt(0), cursor.getInt(1), concert.concertId, cursor.getInt(2)), concert))
+            add(TransactionWithConcert(Transaction(cursor.getInt(0), cursor.getInt(1), concert.concertId, cursor.getInt(2), TicketZone.fromStorage(cursor.getString(3))), concert))
         }
     } }
 
-    fun buyTickets(userId: Int, concertId: Int, quantity: Int): Boolean {
+    fun buyTickets(userId: Int, concertId: Int, quantity: Int, zone: TicketZone? = null): Boolean {
         if (quantity <= 0) return false
         val db = writableDatabase
         db.beginTransaction()
@@ -146,6 +151,7 @@ class DatabaseHelper(context: Context, databaseName: String = "concertx.db") :
             if (quantity > stock) return false
             val values = ContentValues().apply {
                 put("UserID", userId); put("ConcertID", concertId); put("Quantity", quantity)
+                put("Zone", zone?.name)
             }
             db.insertOrThrow("\"Transaction\"", null, values)
             db.execSQL("UPDATE Concerts SET Stock = Stock - ? WHERE ConcertID = ?", arrayOf(quantity, concertId))
@@ -155,7 +161,6 @@ class DatabaseHelper(context: Context, databaseName: String = "concertx.db") :
         finally { db.endTransaction() }
     }
 
-    /** Passing null deletes the order and returns its tickets to stock. */
     fun changeTransaction(userId: Int, transactionId: Int, quantity: Int?): Boolean {
         if (quantity != null && quantity <= 0) return false
         val db = writableDatabase

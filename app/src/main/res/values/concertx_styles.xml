@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Theme for Login, Register and OTP. Inherits from your existing Theme.ConcertX -->
+
     <style name="Theme.ConcertX.Auth" parent="Theme.ConcertX">
         <item name="android:windowBackground">@color/cx_ink</item>
         <item name="android:statusBarColor">@color/cx_ink</item>
@@ -16,7 +16,7 @@
         <item name="colorSecondaryContainer">@color/cx_paper_alt</item>
     </style>
 
-    <!-- Main app screens (Home, Detail, Search): deep indigo header + light ticket-paper body -->
+
     <style name="Theme.ConcertX.Main" parent="Theme.ConcertX">
         <item name="android:windowBackground">@color/cx_paper</item>
         <item name="android:statusBarColor">@color/cx_ink</item>

@@ -21,7 +21,7 @@ class DesignInteractionTest {
 
     private fun capture(name: String) {
         instrumentation.waitForIdleSync()
-        android.os.SystemClock.sleep(350) // Let window transitions settle before visual inspection.
+        android.os.SystemClock.sleep(350)
         val file = File(context.getExternalFilesDir(null), "design-checks/$name.png")
         file.parentFile!!.mkdirs()
         instrumentation.uiAutomation.takeScreenshot().also { bitmap ->
@@ -32,6 +32,10 @@ class DesignInteractionTest {
 
     @Test fun singleSearchAndCollapsingHeaderKeepPurchaseAccessible() {
         val db = DatabaseHelper(context)
+        val username = "design${System.nanoTime()}"
+        assertTrue(db.registerUser("$username@example.com", username, "081234567890", "secret"))
+        val user = db.login(username, "secret")!!
+        SessionManager.start(context, user.id, username)
         val id = 987654321
         db.saveConcerts(listOf(Concert(id, "Lany: A Beautiful Blur World Tour", "Lany", "Indonesia Arena", "Jakarta",
             -6.2153, 106.8036, "2026-10-29", 1500000, "lany", "An unforgettable live show in Jakarta.", 200)))
@@ -69,6 +73,8 @@ class DesignInteractionTest {
                     assertTrue(buy.getGlobalVisibleRect(rect))
                     assertEquals(buy.height, rect.height())
                     it.findViewById<EditText>(R.id.etQuantity).setText("2")
+                    assertFalse(buy.isEnabled)
+                    it.findViewById<android.view.View>(R.id.chipZoneFestival).performClick()
                     assertTrue(buy.isEnabled)
                 }
                 capture("03-detail-collapsed")
@@ -77,6 +83,8 @@ class DesignInteractionTest {
                 detail.onActivity { assertEquals("2", it.findViewById<EditText>(R.id.etQuantity).text.toString()) }
             }
         } finally {
+            SessionManager.logout(context)
+            db.writableDatabase.delete("Users", "UserID = ?", arrayOf(user.id.toString()))
             db.writableDatabase.delete("Concerts", "ConcertID = ?", arrayOf(id.toString()))
             db.close()
         }

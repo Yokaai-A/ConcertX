@@ -21,7 +21,7 @@
         </aapt:attr>
     </path>
 
-    <!-- Sunset disk -->
+
     <path
         android:fillColor="#FFB300"
         android:pathData="M100,122m-46,0a46,46 0,1 1,92 0a46,46 0,1 1,-92 0" />
@@ -30,7 +30,7 @@
         android:fillAlpha="0.55"
         android:pathData="M100,122m-60,0a60,60 0,1 1,120 0a60,60 0,1 1,-120 0" />
 
-    <!-- Horizon hills -->
+
     <path
         android:fillColor="#1E1240"
         android:fillAlpha="0.65"

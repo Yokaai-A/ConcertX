@@ -37,7 +37,6 @@ class FeaturedConcertAdapter(
         holder.ivPoster.tag = concert.image
         holder.ivPoster.scaleType = ImageView.ScaleType.CENTER_CROP
         holder.ivPoster.doOnLayout { poster ->
-            // Keep the artist's face in the upper part of the wide spotlight crop.
             if (poster.tag == "niki" || poster.tag == "tulus") {
                 val image = poster as ImageView
                 val drawable = image.drawable ?: return@doOnLayout

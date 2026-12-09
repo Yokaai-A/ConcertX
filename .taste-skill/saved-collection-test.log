@@ -1,0 +1,62 @@
+INSTRUMENTATION_STATUS: class=com.example.concertx.SavedCollectionTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+com.example.concertx.SavedCollectionTest:
+INSTRUMENTATION_STATUS: test=largeCollectionSearchSortRestoreUndoAndShortcuts
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.example.concertx.SavedCollectionTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=largeCollectionSearchSortRestoreUndoAndShortcuts
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.example.concertx.ConcertUiFlowTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+com.example.concertx.ConcertUiFlowTest:
+INSTRUMENTATION_STATUS: test=discoverSearchBookAndManageTickets
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.example.concertx.ConcertUiFlowTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stack=java.lang.NullPointerException: Current state was null unexpectedly. Last stage = STARTED
+	at androidx.test.internal.util.Checks.checkNotNull(Checks.java:50)
+	at androidx.test.core.app.ActivityScenario.moveToState(ActivityScenario.java:657)
+	at androidx.test.core.app.ActivityScenario.close(ActivityScenario.java:421)
+	at kotlin.io.CloseableKt.closeFinally(Closeable.kt:46)
+	at com.example.concertx.ConcertUiFlowTest.discoverSearchBookAndManageTickets(ConcertUiFlowTest.kt:53)
+
+INSTRUMENTATION_STATUS: stream=
+Error in discoverSearchBookAndManageTickets(com.example.concertx.ConcertUiFlowTest):
+java.lang.NullPointerException: Current state was null unexpectedly. Last stage = STARTED
+	at androidx.test.internal.util.Checks.checkNotNull(Checks.java:50)
+	at androidx.test.core.app.ActivityScenario.moveToState(ActivityScenario.java:657)
+	at androidx.test.core.app.ActivityScenario.close(ActivityScenario.java:421)
+	at kotlin.io.CloseableKt.closeFinally(Closeable.kt:46)
+	at com.example.concertx.ConcertUiFlowTest.discoverSearchBookAndManageTickets(ConcertUiFlowTest.kt:53)
+
+INSTRUMENTATION_STATUS: test=discoverSearchBookAndManageTickets
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 49.621
+There was 1 failure:
+1) discoverSearchBookAndManageTickets(com.example.concertx.ConcertUiFlowTest)
+java.lang.NullPointerException: Current state was null unexpectedly. Last stage = STARTED
+	at androidx.test.internal.util.Checks.checkNotNull(Checks.java:50)
+	at androidx.test.core.app.ActivityScenario.moveToState(ActivityScenario.java:657)
+	at androidx.test.core.app.ActivityScenario.close(ActivityScenario.java:421)
+	at kotlin.io.CloseableKt.closeFinally(Closeable.kt:46)
+	at com.example.concertx.ConcertUiFlowTest.discoverSearchBookAndManageTickets(ConcertUiFlowTest.kt:53)
+
+FAILURES!!!
+Tests run: 2,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

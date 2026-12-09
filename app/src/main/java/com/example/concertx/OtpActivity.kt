@@ -74,7 +74,6 @@ class OtpActivity : AppCompatActivity() {
         refreshResendState()
     }
 
-    /** Updates the "Resend Code" text and runs the 30-second cooldown. */
     private fun refreshResendState() {
         timer?.cancel()
 

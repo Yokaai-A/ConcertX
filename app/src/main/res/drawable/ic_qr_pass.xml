@@ -4,26 +4,26 @@
     android:height="140dp"
     android:viewportWidth="100"
     android:viewportHeight="100">
-    <!-- Top-left finder -->
+
     <path
         android:fillColor="#1E1240"
         android:pathData="M6,6h28v28h-28z M12,12v16h16v-16z M16,16h8v8h-8z"
         android:fillType="evenOdd" />
-    <!-- Top-right finder -->
+
     <path
         android:fillColor="#1E1240"
         android:pathData="M66,6h28v28h-28z M72,12v16h16v-16z M76,16h8v8h-8z"
         android:fillType="evenOdd" />
-    <!-- Bottom-left finder -->
+
     <path
         android:fillColor="#1E1240"
         android:pathData="M6,66h28v28h-28z M12,72v16h16v-16z M16,76h8v8h-8z"
         android:fillType="evenOdd" />
-    <!-- Data modules -->
+
     <path
         android:fillColor="#1E1240"
         android:pathData="M40,8h6v6h-6z M52,8h8v6h-8z M40,20h12v6h-12z M56,20h4v12h-4z M8,40h10v6h-10z M24,40h10v6h-10z M40,38h6v6h-6z M52,38h10v6h-10z M68,40h8v6h-8z M82,40h12v6h-12z M8,52h6v8h-6z M20,52h14v6h-14z M40,50h14v6h-14z M60,52h8v8h-8z M74,52h6v10h-6z M86,52h8v8h-8z M40,62h8v8h-8z M54,66h12v6h-12z M72,68h10v6h-10z M88,66h6v10h-6z M40,76h10v6h-10z M56,78h8v8h-8z M68,78h14v6h-14z M40,88h14v6h-14z M60,88h6v6h-6z M72,88h8v6h-8z M86,82h8v12h-8z" />
-    <!-- Center Violet Accent Module -->
+
     <path
         android:fillColor="#5B3FD1"
         android:pathData="M45,45h10v10h-10z" />

@@ -5,17 +5,17 @@
     android:viewportWidth="320"
     android:viewportHeight="140">
 
-    <!-- Soft map canvas -->
+
     <path
         android:fillColor="#EFE8FF"
         android:pathData="M0,0h320v140h-320z" />
 
-    <!-- Park / block shapes -->
+
     <path
         android:fillColor="#E3D9FB"
         android:pathData="M16,14h70v38h-70z M112,10h92v42h-92z M226,18h76v44h-76z M22,74h86v50h-86z M132,80h82v46h-82z M236,84h68v42h-68z" />
 
-    <!-- Road network -->
+
     <path
         android:pathData="M0,62 L320,62 M100,0 L100,140 M214,0 L214,140 M0,118 L320,100"
         android:strokeColor="#FAF7FF"
@@ -25,7 +25,7 @@
         android:strokeColor="#FAF7FF"
         android:strokeWidth="3.5" />
 
-    <!-- Venue pin radar rings -->
+
     <path
         android:fillAlpha="0.16"
         android:fillColor="#5B3FD1"

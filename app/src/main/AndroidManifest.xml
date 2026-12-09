@@ -59,6 +59,8 @@
             android:exported="false"
             android:theme="@style/Theme.ConcertX.Main" />
 
+        <activity android:name=".SavedConcertsActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.ConcertX.Main" />
     </application>
 
 </manifest>

@@ -4,7 +4,6 @@ import android.animation.ValueAnimator
 import android.view.View
 import android.view.animation.DecelerateInterpolator
 
-/** Short, interruptible feedback that respects the device's animation setting. */
 fun View.pulseFeedback() {
     if (!ValueAnimator.areAnimatorsEnabled()) return
     animate().cancel()

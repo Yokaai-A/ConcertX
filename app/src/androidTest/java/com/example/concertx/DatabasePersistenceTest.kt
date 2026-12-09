@@ -25,17 +25,19 @@ class DatabasePersistenceTest {
             assertFalse(helper.buyTickets(999999, 1, 2))
             assertEquals(10, helper.getConcert(1)!!.stock)
             assertFalse(helper.buyTickets(user.id, 1, 11))
-            assertTrue(helper.buyTickets(user.id, 1, 3))
+            assertTrue(helper.buyTickets(user.id, 1, 3, TicketZone.VIP))
             helper.close()
             helper = DatabaseHelper(context, name)
             assertEquals(7, helper.getConcert(1)!!.stock)
             val order = helper.getTransactions(user.id).single().transaction
             assertEquals(3, order.quantity)
+            assertEquals(TicketZone.VIP, order.zone)
             assertTrue(helper.getTransactions(999999).isEmpty())
             assertFalse(helper.changeTransaction(999999, order.transactionId, 1))
             assertFalse(helper.changeTransaction(user.id, order.transactionId, 11))
             assertFalse(helper.changeTransaction(user.id, order.transactionId, 0))
             assertTrue(helper.changeTransaction(user.id, order.transactionId, 5))
+            assertEquals(TicketZone.VIP, helper.getTransactions(user.id).single().transaction.zone)
             assertEquals(5, helper.getConcert(1)!!.stock)
             helper.saveConcerts(listOf(concert.copy(title = "Updated")))
             assertEquals(5, helper.getConcert(1)!!.stock)
@@ -66,7 +68,8 @@ class DatabasePersistenceTest {
                 assertTrue(helper.isUsernameTaken("existing"))
                 assertEquals(2, helper.getTransactions(1).single().transaction.quantity)
                 assertEquals(8, helper.getConcert(1)!!.stock)
-                assertEquals(2, helper.readableDatabase.version)
+                assertEquals(3, helper.readableDatabase.version)
+                assertNull(helper.getTransactions(1).single().transaction.zone)
             }
         } finally { context.deleteDatabase(name) }
     }

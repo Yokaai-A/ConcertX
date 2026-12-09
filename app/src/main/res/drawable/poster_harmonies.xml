@@ -21,7 +21,7 @@
         </aapt:attr>
     </path>
 
-    <!-- Glowing moon / spotlight halo -->
+
     <path
         android:fillAlpha="0.2"
         android:fillColor="#FFB300"
@@ -33,12 +33,12 @@
         android:fillColor="#1E1240"
         android:pathData="M116,86m-36,0a36,36 0,1 1,72 0a36,36 0,1 1,-72 0" />
 
-    <!-- Stars -->
+
     <path
         android:fillColor="#FAF7FF"
         android:pathData="M34,38l3,8l8,3l-8,3l-3,8l-3,-8l-8,-3l8,-3z M160,46l2,5l5,2l-5,2l-2,5l-2,-5l-5,-2l5,-2z M48,140l2,4l4,2l-4,2l-2,4l-2,-4l-4,-2l4,-2z" />
 
-    <!-- Flowing acoustic waves -->
+
     <path
         android:fillColor="#FAF7FF"
         android:fillAlpha="0.18"

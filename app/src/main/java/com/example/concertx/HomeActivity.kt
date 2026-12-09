@@ -13,6 +13,7 @@ class HomeActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!SessionManager.requireValidSession(this)) return
         setContentView(R.layout.activity_home)
         androidx.core.view.WindowInsetsControllerCompat(window, window.decorView)
             .isAppearanceLightStatusBars = false
@@ -48,7 +49,7 @@ class HomeActivity : AppCompatActivity() {
         if (savedInstanceState == null) {
             bottomNav.selectedItemId = if (initialTab != -1) initialTab else R.id.nav_home
         }
-        bottomNav.setOnItemReselectedListener { /* Keep the current scroll position. */ }
+        bottomNav.setOnItemReselectedListener { }
         refreshTransactionBadge()
     }
 
@@ -64,7 +65,20 @@ class HomeActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        refreshTransactionBadge()
+        if (!SessionManager.requireValidSession(this)) return
+        androidx.core.view.WindowInsetsControllerCompat(window, window.decorView).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
+        }
+        if (::bottomNav.isInitialized) refreshTransactionBadge()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) androidx.core.view.WindowInsetsControllerCompat(window, window.decorView).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
+        }
     }
 
     fun selectTab(menuItemId: Int) {

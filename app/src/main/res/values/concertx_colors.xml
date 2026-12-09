@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="cx_ink">#17182B</color>            <!-- deep midnight -->
-    <color name="cx_ink_soft">#CFC6F2</color>       <!-- secondary text on the indigo background -->
-    <color name="cx_paper">#FAF9F6</color>          <!-- warm ivory -->
-    <color name="cx_amber">#F4C45E</color>          <!-- warm gold: primary action -->
-    <color name="cx_violet">#5B3FD1</color>         <!-- links, focus, cursor -->
+    <color name="cx_ink">#17182B</color>
+    <color name="cx_ink_soft">#CFC6F2</color>
+    <color name="cx_paper">#FAF9F6</color>
+    <color name="cx_amber">#F4C45E</color>
+    <color name="cx_violet">#5B3FD1</color>
     <color name="cx_text_secondary">#676879</color>
     <color name="cx_stroke_selector">#D6CFEA</color>
     <color name="cx_ink_surface">#24263C</color>

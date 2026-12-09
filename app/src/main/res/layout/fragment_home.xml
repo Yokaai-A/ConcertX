@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
+    android:paddingBottom="@dimen/cx_nav_clearance"
     android:background="@color/cx_paper"
     android:id="@+id/homeScroll"
     android:clipToPadding="false">
@@ -48,14 +49,6 @@
                         android:layout_marginTop="4dp"
                         android:id="@+id/tvGreeting" />
                 </LinearLayout>
-                <ImageView
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:src="@drawable/ic_music"
-                    app:tint="@color/cx_amber"
-                    android:importantForAccessibility="no"
-                    android:padding="10dp"
-                    android:background="@drawable/bg_surface_circle" />
             </LinearLayout>
             <Space
                 android:layout_width="match_parent"
@@ -249,13 +242,7 @@
                     style="@style/Widget.ConcertX.Chip"
                     android:text="Surabaya"
                     android:checked="false" />
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipSaved"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    style="@style/Widget.ConcertX.Chip"
-                    android:text="Saved"
-                    android:checked="false" />
+
             </com.google.android.material.chip.ChipGroup>
         </HorizontalScrollView>
         <androidx.recyclerview.widget.RecyclerView

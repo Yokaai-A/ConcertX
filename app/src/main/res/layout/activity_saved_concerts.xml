@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/savedCollectionRoot" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fitsSystemWindows="true" android:orientation="vertical" android:background="@color/cx_paper">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="12dp" android:paddingEnd="24dp" android:paddingTop="8dp">
+        <ImageButton android:id="@+id/btnSavedBack" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_back" app:tint="@color/cx_ink" android:padding="12dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Back" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:text="Saved concerts" android:textSize="24sp" android:fontFamily="sans-serif-black" android:textColor="@color/cx_ink" />
+    </LinearLayout>
+    <TextView android:id="@+id/tvSavedCollectionCount" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="24dp" android:layout_marginTop="8dp" android:textSize="14sp" android:textColor="@color/cx_text_secondary" />
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="24dp" android:layout_marginTop="20dp"
+        style="@style/Widget.ConcertX.TextInputLayout" app:hintEnabled="false" app:boxBackgroundColor="@color/cx_paper_alt" app:boxStrokeWidth="0dp" app:boxStrokeWidthFocused="0dp" app:startIconDrawable="@drawable/ic_search" app:endIconMode="clear_text">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etSavedSearch" style="@style/Widget.ConcertX.EditText"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Find saved concerts" android:singleLine="true" android:inputType="text" android:imeOptions="actionSearch" android:minHeight="56dp" android:importantForAutofill="no" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="24dp" android:paddingTop="12dp" android:paddingBottom="8dp">
+        <TextView android:id="@+id/tvSavedResults" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="14sp" android:textColor="@color/cx_text_secondary" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSavedSort" style="@style/Widget.ConcertX.Button.Secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Concert date" android:textSize="13sp" app:icon="@drawable/ic_sort" app:iconTint="@color/cx_ink" />
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvSavedConcerts" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingHorizontal="24dp" android:paddingBottom="24dp" android:clipToPadding="false" />
+        <LinearLayout android:id="@+id/layoutEmptySaved" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center" android:padding="24dp" android:visibility="gone">
+            <TextView android:id="@+id/tvEmptySavedTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="20sp" android:textColor="@color/cx_ink" android:fontFamily="sans-serif-medium" />
+            <TextView android:id="@+id/tvEmptySavedMessage" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:layout_marginTop="8dp" android:textSize="14sp" android:textColor="@color/cx_text_secondary" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnExploreSaved" style="@style/Widget.ConcertX.Button.Secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Explore concerts" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

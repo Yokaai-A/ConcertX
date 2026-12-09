@@ -28,14 +28,16 @@ class LoginActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Already logged in (session exists) -> go straight to Home
-        if (SessionManager.isLoggedIn(this)) {
+        if (SessionManager.hasValidSession(this)) {
             startActivity(Intent(this, HomeActivity::class.java))
             finish()
             return
         }
+        val expiredSession = SessionManager.isLoggedIn(this)
+        if (expiredSession) SessionManager.logout(this)
 
         setContentView(R.layout.activity_login)
+        if (expiredSession) findViewById<TextView>(R.id.tvLoginSub).text = "Your session expired. Please log in again."
         androidx.core.view.WindowInsetsControllerCompat(window, window.decorView)
             .isAppearanceLightStatusBars = false
         if (savedInstanceState == null) findViewById<android.view.View>(android.R.id.content).enterSoftly()

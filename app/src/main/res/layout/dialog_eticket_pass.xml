@@ -79,6 +79,21 @@
                     android:textColor="@color/cx_ink"
                     android:layout_marginTop="4dp"
                     android:id="@+id/tvPassDate" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Ticket zone"
+                    android:textSize="12sp"
+                    android:textColor="@color/cx_text_secondary" />
+                <TextView
+                    android:id="@+id/tvPassZone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textSize="16sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/cx_ink" />
                 <Space android:layout_width="match_parent" android:layout_height="16dp" />
                 <TextView
                     android:layout_width="match_parent"

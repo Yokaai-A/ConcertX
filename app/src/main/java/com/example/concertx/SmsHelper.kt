@@ -13,7 +13,6 @@ object SmsHelper {
         ContextCompat.checkSelfPermission(context, Manifest.permission.SEND_SMS) ==
                 PackageManager.PERMISSION_GRANTED
 
-    /** Sends the OTP through SmsManager. Returns false if sending failed. */
     fun sendOtp(context: Context, phone: String, code: String): Boolean {
         return try {
             val sms: SmsManager? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
