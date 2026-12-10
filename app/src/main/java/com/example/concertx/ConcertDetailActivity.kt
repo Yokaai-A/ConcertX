@@ -152,10 +152,6 @@ class ConcertDetailActivity : AppCompatActivity() {
             if (!SessionManager.requireValidSession(this)) return@setOnClickListener
             val buyerId = SessionManager.userId(this)
             val zone = selectedZone
-            if (zone == null) {
-                toast("Choose a ticket zone")
-                return@setOnClickListener
-            }
             val raw = etQuantity.text.toString().trim()
             concert.stock = ConcertRepository.getConcertById(concertId)?.stock ?: 0
             if (reportQuantityError(raw, concert, force = true)) {
@@ -178,7 +174,7 @@ class ConcertDetailActivity : AppCompatActivity() {
                 AlertDialog.Builder(this)
                     .setTitle("Tickets Confirmed!")
                     .setMessage(
-                        "You secured $qty ${zone.label} ticket(s) for ${concert.title} ($total).\n\n" +
+                        "You secured $qty ${zone?.label ?: "General admission"} ticket(s) for ${concert.title} ($total).\n\n" +
                             "Your order details are now available in My Tickets."
                     )
                     .setPositiveButton("View My E-Tickets") { _, _ ->
@@ -212,7 +208,7 @@ class ConcertDetailActivity : AppCompatActivity() {
             findViewById<TextView>(R.id.tvTotalLabel).text = selectedZone?.let { "Total · ${it.label}" } ?: "Total"
             findViewById<TextView>(R.id.tvSelectedZone).text = selectedZone?.let {
                 "${it.label} selected · highlighted on the map"
-            } ?: "Tap a map section or select a zone."
+            } ?: "Optional: select a zone, or continue with general admission."
             setBuyButtonState(etQuantity.text.toString().trim().toIntOrNull(), concert)
         }
         TicketZone.entries.forEach { zone ->
@@ -314,7 +310,7 @@ class ConcertDetailActivity : AppCompatActivity() {
 
     private fun setBuyButtonState(qty: Int?, concert: Concert) {
         val isValid = qty != null && qty > 0 && qty <= concert.stock
-        btnBuy.isEnabled = isValid && selectedZone != null
+        btnBuy.isEnabled = isValid
         btnBuy.alpha = if (btnBuy.isEnabled) 1.0f else 0.45f
         findViewById<com.google.android.material.textfield.TextInputLayout>(R.id.tilQuantity).error = when {
             etQuantity.text.isNullOrBlank() -> null
@@ -327,12 +323,11 @@ class ConcertDetailActivity : AppCompatActivity() {
         if (isValid) {
             val total = ConcertRepository.formatRupiah(qty * concert.price)
             tvSubtotal.text = total
-            btnBuy.text = if (selectedZone == null) "Select zone" else if (qty == 1) "Buy 1 ticket" else "Buy $qty tickets"
+            btnBuy.text = if (qty == 1) "Buy 1 ticket" else "Buy $qty tickets"
         } else {
             tvSubtotal.text = "Rp 0"
             btnBuy.text = when {
                 concert.stock == 0 -> "Sold out"
-                selectedZone == null -> "Select zone"
                 etQuantity.text.isNullOrBlank() -> "Enter quantity"
                 else -> "Check quantity"
             }

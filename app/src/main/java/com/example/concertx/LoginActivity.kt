@@ -83,8 +83,6 @@ class LoginActivity : AppCompatActivity() {
             toast("Failed to send OTP SMS")
             return
         }
-        if (OtpManager.DEBUG_SHOW_OTP) toast("DEBUG OTP: $code")
-
         startActivity(Intent(this, OtpActivity::class.java).apply {
             putExtra("USER_ID", user.id)
             putExtra("USERNAME", user.username)

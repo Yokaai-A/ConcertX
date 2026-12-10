@@ -28,7 +28,6 @@ android {
         versionName = "1.0"
         resValue("string", "maps_api_key", localConfig.getProperty("MAPS_API_KEY", ""))
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -54,7 +53,4 @@ dependencies {
     implementation(libs.material)
     implementation(libs.volley)
     implementation(libs.play.services.maps)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(libs.androidx.junit)
 }

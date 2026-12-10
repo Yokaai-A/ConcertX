@@ -67,7 +67,6 @@ class OtpActivity : AppCompatActivity() {
         val code = OtpManager.resend()
         if (SmsHelper.sendOtp(this, phone, code)) {
             toast("A new OTP code has been sent")
-            if (OtpManager.DEBUG_SHOW_OTP) toast("DEBUG OTP: $code")
         } else {
             toast("Failed to send OTP SMS")
         }

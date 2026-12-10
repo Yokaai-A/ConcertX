@@ -7,8 +7,6 @@ object OtpManager {
     const val COOLDOWN_MS = 30 * 1000L
     const val MAX_RESENDS = 3
 
-    const val DEBUG_SHOW_OTP = false
-
     enum class Result { OK, WRONG, EXPIRED }
 
     private var code: String? = null
